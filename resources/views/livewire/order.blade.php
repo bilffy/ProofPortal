@@ -15,10 +15,19 @@
              same gap from the top of the page, and the same gap below it that
              mb-4 used to give. --}}
 
-        <div class="py-4 flex" style="gap: 16px; align-items: center;">
-            <h3 class="text-2xl" style="margin: 0; line-height: 1.2;">{{ $selectedProductId ? (collect($products)->firstWhere('id', $selectedProductId)?->name ?? $pageTitle) : $pageTitle }}</h3>
-            @if ($selectedProductId && collect($products)->firstWhere('id', $selectedProductId)?->name === 'Other')
-                <p class="font-medium" style="color: #dc2626; margin: 0 !important; font-weight:700 !important;">* Contact MSP for more details.</p>
+        @php
+            $selectedProduct = $selectedProductId ? collect($products)->firstWhere('id', $selectedProductId) : null;
+        @endphp
+
+        <div class="emails-show-title py-4">
+            <div class="flex" style="gap: 16px; align-items: center;">
+                <h3 class="text-2xl">{{ $selectedProduct?->name ?? $pageTitle }}</h3>
+                @if ($selectedProduct?->name === 'OTHER')
+                    <p class="font-medium" style="color: #dc2626; margin: 0 !important; font-weight:700 !important;">* Contact MSP for more details.</p>
+                @endif
+            </div>
+            @if ($selectedProduct?->description)
+                <div class="emails-head-sub">{{ $selectedProduct->description }}</div>
             @endif
         </div>
 
@@ -73,7 +82,7 @@
                     @error('selectedProductId') <p class="mt-2 text-sm text-alert">{{ $message }}</p> @enderror
                 </div>
             @else
-                {{-- @php($selectedProduct = collect($products)->firstWhere('id', $selectedProductId))
+                {{-- 
 
                 <div class="mb-4 flex items-center justify-between rounded-lg border border-gray-200 bg-white p-3">
                     <div class="flex items-center gap-3">
@@ -336,6 +345,7 @@
 <link href="{{ URL::asset('proofing-assets/vendors/css/flatpickr.min.css') }}" rel="stylesheet" />
 <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.css" rel="stylesheet" />
 <style>
+    @include('partials._page_title_styles')
     .artwork-radio-list {
         display: flex;
         flex-direction: column;
@@ -611,7 +621,7 @@
         border-bottom: 1px solid rgba(255, 255, 255, 0.7);
         font-size: 18px;
         line-height: 1.15;
-        text-transform: uppercase;
+        text-transform: none;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
