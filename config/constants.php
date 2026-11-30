@@ -9,6 +9,7 @@ return [
     'SUBJECTS_ACCOUNTED' => 'Are all People accounted for?',
     'FOLDER_CORRECTED' => 'Have all of the issues on this page been recorded for correction?',
     'SUBJECT_MISSING_NAMES' => 'subjects missing',
+    'GROUP_MISSING_NAMES' => 'subjects missing in group image',
     'GENERAL_ISSUES' => 'general issues',
     'GROUP_COMMENTS' => 'Other Comments/Notes',
     
@@ -20,6 +21,7 @@ return [
     'SUBJECTS_ACCOUNTED_NOTE' => 'Marked All Subjects Present as "VALUE"',
     'FOLDER_CORRECTED_NOTE' => 'Marked All Issue Recorded as "VALUE"',
     'SUBJECT_MISSING_NAMES_NOTE' => 'The following Subjects are missing from this Folder: "DATA"',
+    'GROUP_MISSING_NAMES_NOTE' => 'The following subjects are missing from the group image in the Folder: "DATA"',
     'GENERAL_ISSUES_NOTE' => 'The following general issues are present in this Folder: "DATA"',
     'GROUP_COMMENTS_NOTE' => 'DATA',
 
@@ -47,8 +49,8 @@ return [
     'SUBJECT_REMOVE_PICTURE_NOTE' => 'Remove picture of "FIRSTNAME LASTNAME" in Folder  "FOLDER" for reasons such as infringement or child protection.',
     'SUBJECT_ABSENT_NOTE' => '"FIRSTNAME LASTNAME" in Folder  "FOLDER" was absent on photo-day.',
 
-    'GROUP_NAMED' => 'Have you named each person in the required fields above?',
-    'GROUP_NAMED_NOTE' => 'Tagging of Traditional Group Photo marked as "VALUE"',
+    'GROUP_NAMED' => 'Are there any absent teachers in this group?',
+    'GROUP_NAMED_NOTE' => 'Absent teachers in the Traditional Group Photo marked as "VALUE"',
 
     'DEPUTY' => 'deputy',
     'DEPUTY_NOTE' => 'Deputy\'s name has been changed to "VALUE"',

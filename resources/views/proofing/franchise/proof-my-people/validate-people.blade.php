@@ -108,6 +108,8 @@
             $folderNameNote = Config::get('constants.FOLDER_NAME_CHANGE_NOTE');
             $subjectMissing = Config::get('constants.SUBJECT_MISSING_NAMES');
             $subjectMissingNote = Config::get('constants.SUBJECT_MISSING_NAMES_NOTE');
+            $groupMissing = Config::get('constants.GROUP_MISSING_NAMES');
+            $groupMissingNote = Config::get('constants.GROUP_MISSING_NAMES_NOTE');
             $generalIssue = Config::get('constants.GENERAL_ISSUES');
             $generalIssueNote = Config::get('constants.GENERAL_ISSUES_NOTE');
 
@@ -219,7 +221,7 @@
                     @endif
 
                     @if ($currentFolder->is_edit_groups)
-                        @include('proofing.franchise.proof-my-people.validate-people-tab3', ['className' => $className, 'group_questions' => $group_questions, 'currentFolder' => $currentFolder, 'groupDetails' => $groupDetails, 'subjectNames' => $subjectNames, 'folderhash' => $folderhash, 'hash' => $hash, 'artifact' => $currentFolder->images, 'artifactNameCrypt' => $artifactNameCrypt])
+                        @include('proofing.franchise.proof-my-people.validate-people-tab3', ['groupMissing' => $groupMissing, 'className' => $className, 'group_questions' => $group_questions, 'currentFolder' => $currentFolder, 'groupDetails' => $groupDetails, 'subjectNames' => $subjectNames, 'folderhash' => $folderhash, 'hash' => $hash, 'artifact' => $currentFolder->images, 'artifactNameCrypt' => $artifactNameCrypt])
                     @endif
                     
                     @include('proofing.franchise.proof-my-people.validate-people-tab4', ['className' => $className, 'folderhash' => $folderhash])
@@ -261,22 +263,29 @@
 
             groupQuestions.forEach(function(id) {
                 var selectgroupElement = document.getElementById('trad_photo_named_'+id);
-                if(selectgroupElement){
-                    if (selectgroupElement.value == '1') {
-                        $('#groupNext').removeClass("d-none");
-                        $('#groupNextDisabled').addClass("d-none");
-                        $('#trad_photo_named_no_'+id).hide();
-                    } else if (selectgroupElement.value == '0') {
-                        $('#groupNext').addClass("d-none");
-                        $('#groupNextDisabled').removeClass("d-none");
-                        $('#trad_photo_named_no_'+id).show();
-                    } else{
-                        $('#groupNext').addClass("d-none");
-                        $('#groupNextDisabled').removeClass("d-none");
-                        $('#trad_photo_named_no_'+id).hide();
-                    }
+                if (selectgroupElement) {
+                    toggleGroupNamed(id, selectgroupElement.value);
                 }
             });
+        });
+
+        // "Are there any absent teachers in this group?": Yes shows the error message block (names textarea),
+        // Next stays disabled until it is answered (and, for Yes, until names are typed).
+        function toggleGroupNamed(id, value) {
+            var names = $('#group_missing_names').val();
+            var ready = value === '0' || (value === '1' && $.trim(names || '') !== '');
+            if (value === '1') {
+                $('#group_question' + id + '_yes').show();
+            } else {
+                $('#group_question' + id + '_yes').hide();
+            }
+            $('#groupNext').toggleClass('d-none', !ready);
+            $('#groupNextDisabled').toggleClass('d-none', ready);
+        }
+
+        $(document).on('keyup change', '#group_missing_names', function () {
+            var sel = $('.is_group_select').first();
+            if (sel.length) { toggleGroupNamed(sel.data('id'), sel.val()); }
         });
 
         // Handle image orientation for subject photos
@@ -324,6 +333,22 @@
                         // console.log('Sending change to server...');
                         sendFolderChanges(location, issue, newValue, note);
                         $('#recorded_subjectmissing').val(newValue);
+                    }
+                }
+            });
+
+            $('#group_missing_names').on('keyup change', function (event) {
+                var newValue = $(this).val();
+                var issue = @json($groupMissing);
+                var note = @json($groupMissingNote);
+                
+                if (event.type === 'change') {
+                   // console.log('Subject missing names change triggered', {newValue: newValue});
+                    var previousValue = $('#recorded_subjectmissing_groups').val();
+                    if (newValue !== previousValue) {
+                        // console.log('Sending change to server...');
+                        sendFolderChanges(location, issue, newValue, note);
+                        $('#recorded_subjectmissing_groups').val(newValue);
                     }
                 }
             });
@@ -417,16 +442,7 @@
 
                 // console.log('Group select changed:', {id: issue_id, name: issueName, desc: issueDescription, val: newValue});
 
-                // UI Toggle Logic
-                if (newValue === '0') {
-                    $('#groupNext').addClass("d-none");
-                    $('#groupNextDisabled').removeClass("d-none");
-                    $('#trad_photo_named_no_'+issue_id).show();
-                } else {
-                    $('#groupNext').removeClass("d-none");
-                    $('#groupNextDisabled').addClass("d-none");
-                    $('#trad_photo_named_no_'+issue_id).hide();
-                }
+                toggleGroupNamed(issue_id, newValue);
 
                 // Value Change check
                 var previousValue = $('#groupPreviousValue_' + issue_id).val();

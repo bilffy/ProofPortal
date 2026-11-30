@@ -330,6 +330,32 @@ class ProofingChangelogService
     }
     
     public function getFolderGeneralChangeByJobKey($jobKey){
+        // Latest changelog per folder and issue, for this job only
+        // return ProofingChangelog::join('issues', 'issues.id', '=', 'changelogs.issue_id')
+        //     ->with(['user:id,firstname,lastname'])
+        //     ->join('folders', 'folders.ts_folderkey', '=', 'changelogs.keyvalue')
+        //     ->whereIn('issues.issue_name', ['FOLDER_NAME_CHANGE', 'GENERAL_ISSUES', 'TEACHER', 'PRINCIPAL', 'DEPUTY', 'GROUP_COMMENTS'])
+        //     ->where('changelogs.ts_jobkey', $jobKey)
+        //     ->whereNotNull('folders.ts_folderkey')
+        //     ->whereIn('changelogs.id', function ($query) use ($jobKey) {
+        //         $query->selectRaw('MAX(c2.id)')
+        //             ->from('changelogs as c2')
+        //             ->where('c2.ts_jobkey', $jobKey)
+        //             ->groupBy('c2.keyvalue', 'c2.issue_id');
+        //     })
+        //     ->orderBy('issues.id', 'ASC')
+        //     ->select(
+        //         'folders.ts_foldername',
+        //         'folders.ts_folderkey',
+        //         'issues.external_issue_name',
+        //         'changelogs.id',
+        //         'changelogs.notes',
+        //         'changelogs.user_id',
+        //         'changelogs.change_datetime'
+        //     )
+        //     ->get();
+
+        // PREVIOUS CODE (all changes, not just the latest)
         return ProofingChangelog::join('issues', 'issues.id', '=', 'changelogs.issue_id')
         ->with(['user:id,firstname,lastname'])
         ->join('folders', 'folders.ts_folderkey', '=', 'changelogs.keyvalue')
@@ -338,12 +364,12 @@ class ProofingChangelogService
         ->whereNotNull('folders.ts_folderkey')
         ->orderBy('issues.id', 'ASC')
         ->select(
-            'folders.ts_foldername', 
-            'folders.ts_folderkey', 
-            'issues.external_issue_name', 
-            'changelogs.id', 
-            'changelogs.notes', 
-            'changelogs.user_id', 
+            'folders.ts_foldername',
+            'folders.ts_folderkey',
+            'issues.external_issue_name',
+            'changelogs.id',
+            'changelogs.notes',
+            'changelogs.user_id',
             'changelogs.change_datetime'
         )
         ->get();
@@ -415,6 +441,11 @@ class ProofingChangelogService
                 $keyOrigin =  'Folder';
                 $isResolved = $this->statusService->active;
                 break;
+            case $issueName === 'GROUP_MISSING_NAMES' || $issue === $constants['GROUP_MISSING_NAMES']:
+                $replace = ['DATA' => $newValue];
+                $keyOrigin =  'Group';
+                $isResolved = $this->statusService->active;
+                break;
             case $issueName === 'GROUP_NAMED' || $issue === $constants['GROUP_NAMED']:
                 $replace = ['VALUE' => $textValue];
                 $keyOrigin =  'Group';
@@ -473,6 +504,8 @@ class ProofingChangelogService
                 $issueObject = $this->proofingDescriptionService->getAllProofingDescriptionByIssueName('GROUP_COMMENTS', 'id');
             } elseif ($issue === $constants['GENERAL_ISSUES']) {
                 $issueObject = $this->proofingDescriptionService->getAllProofingDescriptionByIssueName('GENERAL', 'id');
+            } elseif ($issue === $constants['GROUP_MISSING_NAMES']) {
+                $issueObject = $this->proofingDescriptionService->getAllProofingDescriptionByIssueName('GROUP_MISSING_NAMES', 'id');
             } elseif ($issue === $constants['GROUP_NAMED']) {
                 $issueObject = $this->proofingDescriptionService->getAllProofingDescriptionByIssueName('GROUP_NAMED', 'id');
             }
