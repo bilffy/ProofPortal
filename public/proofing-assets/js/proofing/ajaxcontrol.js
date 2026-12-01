@@ -309,11 +309,19 @@ $(document).ready(function () {
             .removeClass('d-none')
             .addClass('ml-auto mr-auto');
 
+        setGroupImageDisclaimer('col-12');
         $('.group-image-zoom-instructions').addClass('d-none');
         $('.group-image-zoom-pz-instructions').addClass('d-none');
         $('.group-image-zoom-holder').addClass('d-none');
         $('.click-box').addClass('d-none');
         $('.group-image-zoom-pz-holder').addClass('d-none');
+    }
+
+    // Keep the "image is provided for identification" note as wide as the image above it
+    function setGroupImageDisclaimer(colClass) {
+        $('.group-image-disclaimer')
+            .removeClass('col-6 col-12 mr-auto')
+            .addClass(colClass + (colClass === 'col-6' ? ' mr-auto' : ''));
     }
 
     function groupImageZoomClick() {
@@ -323,6 +331,7 @@ $(document).ready(function () {
             .removeClass('ml-auto mr-auto')
             .addClass('mr-auto')
             .removeClass('d-none');
+        setGroupImageDisclaimer('col-6');
         $('.group-image-zoom-instructions').removeClass('d-none');
         $('.group-image-zoom-pz-instructions').addClass('d-none');
         $('.group-image-zoom-holder').removeClass('d-none');
@@ -331,6 +340,7 @@ $(document).ready(function () {
     }
 
     function groupImageZoomPz() {
+        setGroupImageDisclaimer('col-12');
         $('.group-image-zoom-instructions').addClass('d-none');
         $('.group-image-zoom-pz-instructions').removeClass('d-none');
         $('.group-image-zoom-holder').addClass('d-none');

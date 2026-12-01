@@ -131,6 +131,9 @@
 
             $tradPhotoTagged = Config::get('constants.GROUP_NAMED');
             $tradPhotoTaggedNote = Config::get('constants.GROUP_NAMED_NOTE');
+
+            $tradPhotoAbsent = Config::get('constants.GROUP_ABSENT');
+            $tradPhotoAbsentNote = Config::get('constants.GROUP_ABSENT_NOTE');
             
             $folderBelong = Config::get('constants.FOLDER_BELONG_SUBJECTS');
             $folderBelongNote = Config::get('constants.FOLDER_BELONG_SUBJECTS_NOTE');
@@ -267,25 +270,42 @@
                     toggleGroupNamed(id, selectgroupElement.value);
                 }
             });
+            // Also covers folders with no group questions (is_subject_list_allowed = 0): shows Next, hides the disabled one
+            updateGroupNext();
         });
 
         // "Are there any absent teachers in this group?": Yes shows the error message block (names textarea),
         // Next stays disabled until it is answered (and, for Yes, until names are typed).
+        // GROUP_NAMED ("named in the group photo?"): No shows the block (`_no`).
+        // GROUP_ABSENT: Yes shows the block (`_yes`).
         function toggleGroupNamed(id, value) {
-            var names = $('#group_missing_names').val();
-            var ready = value === '0' || (value === '1' && $.trim(names || '') !== '');
-            if (value === '1') {
-                $('#group_question' + id + '_yes').show();
-            } else {
-                $('#group_question' + id + '_yes').hide();
-            }
+            var name = $('#trad_photo_named_' + id).data('name');
+            var showNo = name === 'GROUP_NAMED' && value === '0';
+            var showYes = name !== 'GROUP_NAMED' && value === '1';
+            $('#group_question' + id + '_no').toggle(showNo);
+            $('#group_question' + id + '_yes').toggle(showYes);
+            updateGroupNext();
+        }
+
+        // Next is enabled when every group question is answered and every visible names block has text.
+        function updateGroupNext() {
+            var ready = true;
+            $('.is_group_select').each(function () {
+                var id = $(this).data('id');
+                if ($(this).val() === '') { ready = false; return; }
+                // GROUP_NAMED must be Yes (1) to proceed
+                if ($(this).data('name') === 'GROUP_NAMED' && $(this).val() !== '1') { ready = false; return; }
+                $('#group_question' + id + '_no, #group_question' + id + '_yes').filter(function () { return this.style.display !== 'none'; }).each(function () {
+                    var ta = $(this).find('textarea');
+                    if (ta.length && $.trim(ta.val() || '') === '') { ready = false; }
+                });
+            });
             $('#groupNext').toggleClass('d-none', !ready);
             $('#groupNextDisabled').toggleClass('d-none', ready);
         }
 
         $(document).on('keyup change', '#group_missing_names', function () {
-            var sel = $('.is_group_select').first();
-            if (sel.length) { toggleGroupNamed(sel.data('id'), sel.val()); }
+            updateGroupNext();
         });
 
         // Handle image orientation for subject photos
@@ -337,7 +357,7 @@
                 }
             });
 
-            $('#group_missing_names').on('keyup change', function (event) {
+            $(document).on('keyup change', '#group_missing_names', function (event) {
                 var newValue = $(this).val();
                 var issue = @json($groupMissing);
                 var note = @json($groupMissingNote);
@@ -453,6 +473,12 @@
                     if (issueName === 'GROUP_NAMED' || issueDescription === @json($tradPhotoTagged)) {
                         issue = @json($tradPhotoTagged);
                         note = @json($tradPhotoTaggedNote);
+                    }
+
+                    
+                    if (issueName === 'GROUP_ABSENT' || issueDescription === @json($tradPhotoAbsent)) {
+                        issue = @json($tradPhotoAbsent);
+                        note = @json($tradPhotoAbsentNote);
                     }
 
                     if (issue) {

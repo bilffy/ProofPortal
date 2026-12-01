@@ -44,7 +44,13 @@
                         </div>
                     </div>
 
-                    <div class="group-image-zoom-instructions row d-none">
+                    <div class="row mt-2">
+                        <div class="group-image-disclaimer col-12 text-center">
+                            The image is provided for the purposes of student identification only; it is not the final image.
+                        </div>
+                    </div>
+
+                    <div class="group-image-zoom-instructions row d-none mt-1">
                         <div class="col-6 mr-auto text-center">
                             Click on a student to zoom.
                         </div>
@@ -53,7 +59,7 @@
                         </div>
                     </div>
 
-                    <div class="group-image-zoom-pz-instructions row d-none">
+                    <div class="group-image-zoom-pz-instructions row d-none mt-1">
                         <div class="col-12 m-auto text-center">
                             <a href="#" class="group-image-zoom-pz-reset">Reset Pan & Zoom</a>
                             Scroll wheel to zoom in and out. Click and drag to move image.
@@ -61,9 +67,6 @@
                     </div>
 
                     <div class="row mt-0">
-                        <div class="col-12">
-                            <p class="mt-3 mb-0"><strong>The image is provided for the purposes of student identification only; it is not the final image.</strong>
-                        </div>
                         <div class="col-12">
                             <a href="#" class="group-image-zoom z12" data-zoom-level="12">Full Size | </a>
                             <a href="#" class="group-image-zoom-click">Click Zoom</a>
@@ -222,42 +225,57 @@
 
     <div class="row" id="group_questions">
         <div class="questions col-xs-12 col-sm-12 col-md-8 col-lg-6 col-xl-4 m-auto">
-            @php
-                $groupMissingChange = $formattedFoldersWithChanges
-                    ->where('issue.issue_name', 'GROUP_MISSING_NAMES')
-                    ->sortByDesc('id')
-                    ->first();
-            @endphp
+            @php $missingRecordedRendered = false; @endphp
             @foreach($group_questions as $group_question)
-            @php
-                $groupChange = $formattedFoldersWithChanges
-                    ->where('issue_id', $group_question->id)
-                    ->sortByDesc('id')
-                    ->first();
-            @endphp
-            <div class="form-group question-trad-photo-named">
-                @if($group_question->issue_name === 'GROUP_NAMED')
-                <label for="trad_photo_named_{{$group_question->id}}">{!! $group_question->issue_description !!}</label>
-                <input type="hidden" id="groupPreviousValue_{{$group_question->id}}" name="groupPreviousValue_{{$group_question->id}}" value="{{ $groupChange->change_to ?? '' }}">
-                <input type="hidden" id="recorded_subjectmissing_groups" name="recorded_subjectmissing_groups" value="{{ ($groupChange->change_to ?? '') == 1 ? ($groupMissingChange->change_to ?? '') : '' }}">
-                <select name="trad_photo_named_{{$group_question->id}}" id="trad_photo_named_{{$group_question->id}}" data-id="{{$group_question->id}}" data-name="{{$group_question->issue_name}}" data-description="{{$group_question->issue_description}}" class="form-control is_group_select">
-                    <option value="" {{ !($groupChange->change_to ?? null) ? 'selected' : '' }}>--Please Select--</option>
-                    <option value="1" {{ ($groupChange->change_to ?? null) === "1" ? 'selected' : '' }}>Yes</option>
-                    <option value="0" {{ ($groupChange->change_to ?? null) === "0" ? 'selected' : '' }}>No</option>
-                </select>
                 @php
-                    $savedMissingNames = ($groupChange->change_to ?? null) === "1" ? ($groupMissingChange->change_to ?? '') : '';
-                    $errorMessageHtml = str_replace('></textarea>', '>' . e($savedMissingNames) . '</textarea>', $group_question->issue_error_message ?? '');
+                    $groupChange = $formattedFoldersWithChanges
+                        ->where('issue_id', $group_question->id)
+                        ->sortByDesc('id')
+                        ->first();
                 @endphp
-                <div id="group_question{{$group_question->id}}_yes" style="display: none;">
-                    {!! $errorMessageHtml !!}
+                <div class="form-group question-trad-photo-named">
+                    @if($currentFolder->is_subject_list_allowed && !empty($groupDetails))
+                        @if($group_question->issue_name === 'GROUP_NAMED' || $group_question->issue_name === 'GROUP_ABSENT')
+                            @php
+                                $groupMissingChange = $formattedFoldersWithChanges
+                                    ->where('issue.issue_name', 'GROUP_MISSING_NAMES')
+                                    ->sortByDesc('id')
+                                    ->first();
+                            @endphp
+                            <label for="trad_photo_named_{{$group_question->id}}">{!! $group_question->issue_description !!}</label>
+                            <input type="hidden" id="groupPreviousValue_{{$group_question->id}}" name="groupPreviousValue_{{$group_question->id}}" value="{{ $groupChange->change_to ?? '' }}">
+                            @if(!$missingRecordedRendered)
+                                @php $missingRecordedRendered = true; @endphp
+                                {{-- Rendered once: the JS reads a single #recorded_subjectmissing_groups --}}
+                                <input type="hidden" id="recorded_subjectmissing_groups" name="recorded_subjectmissing_groups" value="{{ $groupMissingChange->change_to ?? '' }}">
+                            @endif
+                            <select name="trad_photo_named_{{$group_question->id}}" id="trad_photo_named_{{$group_question->id}}" data-id="{{$group_question->id}}" data-name="{{$group_question->issue_name}}" data-description="{{$group_question->issue_description}}" class="form-control is_group_select">
+                                <option value="" {{ !($groupChange->change_to ?? null) ? 'selected' : '' }}>--Please Select--</option>
+                                <option value="1" {{ ($groupChange->change_to ?? null) === "1" ? 'selected' : '' }}>Yes</option>
+                                <option value="0" {{ ($groupChange->change_to ?? null) === "0" ? 'selected' : '' }}>No</option>
+                            </select>
+                                @php
+                                    $savedMissingNames = ($groupChange->change_to ?? null) === "1" ? ($groupMissingChange->change_to ?? '') : '';
+                                    $errorMessageHtml = str_replace('></textarea>', '>' . e($savedMissingNames) . '</textarea>', $group_question->issue_error_message ?? '');
+                                @endphp
+
+                                @if($group_question->issue_name === 'GROUP_NAMED')
+                                    <div id="group_question{{$group_question->id}}_no" style="display: none;">
+                                        {!! $errorMessageHtml !!}
+                                    </div>
+                                @elseif($group_question->issue_name === 'GROUP_ABSENT')
+                                    <div id="group_question{{$group_question->id}}_yes" style="display: none;">
+                                        {!! $errorMessageHtml !!}
+                                    </div>
+                                @endif
+                        @endif
+                    @endif
+                    @if ($group_question->issue_name === 'GROUP_COMMENTS')
+                        <label for="group_comments">{!! $group_question->issue_description !!}</label>
+                        <input type="hidden" id="groupPreviousValue_{{$group_question->id}}" value="{{ $groupChange->change_to ?? '' }}">
+                        <textarea class="form-control" name="group_comments" id="group_comments" data-id="{{$group_question->id}}" rows="5">{{ $groupChange->change_to ?? '' }}</textarea>
+                    @endif
                 </div>
-                @elseif ($group_question->issue_name === 'GROUP_COMMENTS')
-                    <label for="trad_photo_named_{{$group_question->id}}">{!! $group_question->issue_description !!}</label>
-                    <input type="hidden" id="groupPreviousValue_{{$group_question->id}}" value="{{ $groupChange->change_to ?? '' }}">
-                    <textarea class="form-control" name="group_comments" id="group_comments" data-id="{{$group_question->id}}" rows="5">{!! $groupChange->change_to ?? '' !!}</textarea>
-                @endif
-            </div>
             @endforeach
         </div>
     </div>

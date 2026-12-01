@@ -49,8 +49,10 @@ return [
     'SUBJECT_REMOVE_PICTURE_NOTE' => 'Remove picture of "FIRSTNAME LASTNAME" in Folder  "FOLDER" for reasons such as infringement or child protection.',
     'SUBJECT_ABSENT_NOTE' => '"FIRSTNAME LASTNAME" in Folder  "FOLDER" was absent on photo-day.',
 
-    'GROUP_NAMED' => 'Are there any absent teachers in this group?',
-    'GROUP_NAMED_NOTE' => 'Absent teachers in the Traditional Group Photo marked as "VALUE"',
+    'GROUP_NAMED' => 'Have you named each person in the required fields above?',
+    'GROUP_NAMED_NOTE' => 'Tagging of Traditional Group Photo marked as "VALUE"',
+    'GROUP_ABSENT' => 'Are there any absent teachers in this group?',
+    'GROUP_ABSENT_NOTE' => 'Absent teachers in the Traditional Group Photo marked as "VALUE"',
 
     'DEPUTY' => 'deputy',
     'DEPUTY_NOTE' => 'Deputy\'s name has been changed to "VALUE"',
