@@ -650,8 +650,6 @@ class ProofingChangelogService
                         break;
                     }
                     $subject->$dbKey = $val;
-                    if ($dbKey === 'firstname') $subject->portal_firstname = $val;
-                    if ($dbKey === 'lastname') $subject->portal_lastname = $val;
                 }
             }
 
@@ -721,8 +719,6 @@ class ProofingChangelogService
                     ];
                     $subject->firstname = $requestData['new_first_name'];
                     $subject->lastname = $requestData['new_last_name'];
-                    $subject->portal_firstname = $requestData['new_first_name'];
-                    $subject->portal_lastname = $requestData['new_last_name'];
 
                     if (isset($groupsName)) {
                         $json = json_decode($groupsName->change_to, true);

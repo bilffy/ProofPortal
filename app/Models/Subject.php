@@ -13,18 +13,18 @@ class Subject extends Model
 
     protected $table = 'subjects';
 
-    protected static function booted()
-    {
-        static::saving(function ($subject) {
-            // Automatically sync portal names with base names if they are changed
-            if ($subject->isDirty('firstname')) {
-                $subject->portal_firstname = $subject->firstname;
-            }
-            if ($subject->isDirty('lastname')) {
-                $subject->portal_lastname = $subject->lastname;
-            }
-        });
-    }
+    // protected static function booted()
+    // {
+    //     static::saving(function ($subject) {
+    //         // Automatically sync portal names with base names if they are changed
+    //         if ($subject->isDirty('firstname')) {
+    //             $subject->portal_firstname = $subject->firstname;
+    //         }
+    //         if ($subject->isDirty('lastname')) {
+    //             $subject->portal_lastname = $subject->lastname;
+    //         }
+    //     });
+    // }
     
     /**
      * The attributes that are mass assignable.
