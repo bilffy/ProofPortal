@@ -249,7 +249,7 @@
                                 {{-- Rendered once: the JS reads a single #recorded_subjectmissing_groups --}}
                                 <input type="hidden" id="recorded_subjectmissing_groups" name="recorded_subjectmissing_groups" value="{{ $groupMissingChange->change_to ?? '' }}">
                             @endif
-                            <select name="trad_photo_named_{{$group_question->id}}" id="trad_photo_named_{{$group_question->id}}" data-id="{{$group_question->id}}" data-name="{{$group_question->issue_name}}" data-description="{{$group_question->issue_description}}" class="form-control is_group_select">
+                            <select name="trad_photo_named_{{$group_question->id}}" id="trad_photo_named_{{$group_question->id}}" data-id="{{$group_question->id}}" data-is-proceed="{{$group_question->is_proceed_confirm}}" data-name="{{$group_question->issue_name}}" data-description="{{$group_question->issue_description}}" class="form-control is_group_select">
                                 <option value="" {{ !($groupChange->change_to ?? null) ? 'selected' : '' }}>--Please Select--</option>
                                 <option value="1" {{ ($groupChange->change_to ?? null) === "1" ? 'selected' : '' }}>Yes</option>
                                 <option value="0" {{ ($groupChange->change_to ?? null) === "0" ? 'selected' : '' }}>No</option>

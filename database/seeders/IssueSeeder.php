@@ -138,7 +138,7 @@ class IssueSeeder extends Seeder
                 'issue_error_message' => '<p class="text-danger">Please type out each Persons name according to their row position. You can add more rows if needed.</p>',
                 'approval_status_id' => 3,
                 'issue_category_id' => 3,
-                'is_proceed_confirm' => NULL,
+                'is_proceed_confirm' => 1,
             ],         
             [
                 'issue_name' => 'GROUP_ABSENT',
@@ -147,7 +147,7 @@ class IssueSeeder extends Seeder
                 'issue_error_message' => '<label for="group_missing_names" class="form-control-label text-danger">Please type out the names of absent teachers. Separate multiple names with a comma.</label><textarea class="form-control" name="group_missing_names" id="group_missing_names" rows="5"></textarea>',
                 'approval_status_id' => 3,
                 'issue_category_id' => 3,
-                'is_proceed_confirm' => NULL,
+                'is_proceed_confirm' => 0,
             ],                
             [
                 'issue_name' => 'GROUP_COMMENTS',

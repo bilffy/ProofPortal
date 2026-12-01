@@ -293,8 +293,8 @@
             $('.is_group_select').each(function () {
                 var id = $(this).data('id');
                 if ($(this).val() === '') { ready = false; return; }
-                // GROUP_NAMED must be Yes (1) to proceed
-                if ($(this).data('name') === 'GROUP_NAMED' && $(this).val() !== '1') { ready = false; return; }
+                // A question flagged is_proceed_confirm = 1 must be answered Yes (1) to proceed (0 only needs an answer)
+                if (String($(this).attr('data-is-proceed')) === '1' && $(this).val() !== '1') { ready = false; return; }
                 $('#group_question' + id + '_no, #group_question' + id + '_yes').filter(function () { return this.style.display !== 'none'; }).each(function () {
                     var ta = $(this).find('textarea');
                     if (ta.length && $.trim(ta.val() || '') === '') { ready = false; }
