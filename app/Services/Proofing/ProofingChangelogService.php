@@ -359,7 +359,7 @@ class ProofingChangelogService
         return ProofingChangelog::join('issues', 'issues.id', '=', 'changelogs.issue_id')
         ->with(['user:id,firstname,lastname'])
         ->join('folders', 'folders.ts_folderkey', '=', 'changelogs.keyvalue')
-        ->whereIn('issues.issue_name', ['FOLDER_NAME_CHANGE', 'GENERAL_ISSUES', 'TEACHER', 'PRINCIPAL', 'DEPUTY', 'GROUP_COMMENTS'])
+        ->whereIn('issues.issue_name', ['FOLDER_NAME_CHANGE', 'GENERAL_ISSUES', 'TEACHER', 'PRINCIPAL', 'DEPUTY', 'GROUP_COMMENTS', 'GROUP_MISSING_NAMES', 'SUBJECT_MISSING_NAMES'])
         ->where('ts_jobkey', $jobKey)
         ->whereNotNull('folders.ts_folderkey')
         ->orderBy('issues.id', 'ASC')
