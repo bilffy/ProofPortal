@@ -6,7 +6,7 @@
         <div class="flex flex-col w-full h-screen">
             <header class="w-full flex justify-between pl-4 pr-4 mr-2 py-2 min-h-[68px] ">
                 <div class="flex items-center">
-                    @if (!$user->isSchoolLevel() && $SchoolContextHelper->isSchoolContext())
+                    @if (!$user->isSchoolLevel() && $SchoolContextHelper->isSchoolContext() && $SchoolContextHelper->getCurrentSchoolContext())
                         <span class="px-1">
                             <a href="{{ route('dashboard') }}" class="inline-flex items-center px-3 py-2 border-transparent text-sm leading-4 font-medium rounded-md hover:text-gray-700 focus:outline-none transition ease-in-out duration-150 text-gray-800">
                                 <x-icon class="mr-2" icon="arrow-left" />

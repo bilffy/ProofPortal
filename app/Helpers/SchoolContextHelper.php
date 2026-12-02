@@ -36,7 +36,14 @@ class SchoolContextHelper
     public static function getCurrentSchoolContext(): School|null
     {
         if (self::isSchoolContext()) {
-            return School::find(Session::get('school_context-sid'));
+            $school = School::find(Session::get('school_context-sid'));
+
+            // Stale context (school deleted/missing): clear it so views don't break
+            if (!$school) {
+                self::removeSchoolContext();
+            }
+
+            return $school;
         }
     
         return null;

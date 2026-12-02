@@ -309,7 +309,9 @@ class SqlServerReportingServices
         $body = $response->body();
         $contentType = $response->header('Content-Type') ?: self::defaultContentType($extension);
 
-        if ($ssrsFormat === 'CSV' && self::csvHasOnlyHeader($body)) {
+        // A header-only CSV is a valid (empty) report, same as the PDF/Excel exports.
+        // Only an entirely empty response is treated as a failure.
+        if ($ssrsFormat === 'CSV' && trim($body) === '') {
             return [
                 'success' => false,
                 'body' => null,
