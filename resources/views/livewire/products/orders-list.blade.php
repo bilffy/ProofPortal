@@ -49,7 +49,7 @@
         </table>
     </div>
 
-    <div class="mt-4">
-        {{ $orders->onEachSide(1)->links('vendor.livewire.pagination') }}
+    <div class="w-full flex items-center justify-center py-4">
+        {{ $orders->onEachSide(1)->links('vendor.livewire.pagination') }}    
     </div>
 </div>
