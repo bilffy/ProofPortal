@@ -213,15 +213,24 @@ class UsersList extends Component
             ->select('users.id', 'users.email', 'users.firstname', 'users.lastname', 'users.status');
         if ($user->isSchoolLevel() || SchoolContextHelper::isSchoolContext()) {
             $school = SchoolContextHelper::isSchoolContext() ? SchoolContextHelper::getCurrentSchoolContext() : $user->getSchool();
-            $usersQuery->where('schools.id', $school->id);
+            if ($school) {
+                $usersQuery->where('schools.id', $school->id);
+            } else {
+                // No resolvable school (e.g. stale context): show nothing rather than erroring
+                $usersQuery->whereRaw('1 = 0');
+            }
         } elseif ($user->isFranchiseLevel()) {
             $franchise = $user->getFranchise();
-            $schoolIds = $franchise->schools()->pluck('schools.id');
-            $usersQuery->where(function ($query) use ($schoolIds, $franchise) {
-                $query
-                    ->whereIn('schools.id', $schoolIds)
-                    ->orWhere('franchises.id', $franchise->id);
-            });
+            if ($franchise) {
+                $schoolIds = $franchise->schools()->pluck('schools.id');
+                $usersQuery->where(function ($query) use ($schoolIds, $franchise) {
+                    $query
+                        ->whereIn('schools.id', $schoolIds)
+                        ->orWhere('franchises.id', $franchise->id);
+                });
+            } else {
+                $usersQuery->whereRaw('1 = 0');
+            }
         }
 
         // Super Admin users are only visible to Super Admins (Admin, Franchise and school-level users never see them,
