@@ -153,7 +153,7 @@ class ProofingChangelogService
         $proofingChangelog->change_to = $newSchoolName;
         $proofingChangelog->notes = 'School name changed from "' . $proofingChangelog->change_from . '" to "' . $newSchoolName . '"';
         $proofingChangelog->resolved_status_id = $this->statusService->active;
-        $proofingChangelog->approvalStatus = $this->statusService->modified;
+        $proofingChangelog->approvalStatus = $this->statusService->approved;
         $proofingChangelog->user_id = Auth::user()->id;
         $proofingChangelog->change_datetime = Carbon::now();
         $proofingChangelog->decision_datetime = Carbon::now();
