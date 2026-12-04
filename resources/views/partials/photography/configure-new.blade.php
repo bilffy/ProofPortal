@@ -573,7 +573,7 @@
                             </p>
                         </div>
                     </div>
-                    {{--
+
                     @if($jobsNeedingArchiving->isNotEmpty())
                         <button
                             type="button"
@@ -583,7 +583,7 @@
                             <span>View Jobs</span>
                         </button>
                     @endif
-                    --}}
+
             </div>
         </div>
         <div class="w-full p-4">
