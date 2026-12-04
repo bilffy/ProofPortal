@@ -266,6 +266,23 @@ class ProofingJobController extends Controller
                 'body'   => $jobResponse->body(),
             ]);
 
+            // The sync service has no data for this job: the TNJ has not been uploaded yet.
+            if ($jobResponse->successful()
+                && stripos((string) data_get($jobResponse->json(), 'result.original.message', ''), 'Nothing to sync') !== false
+            ) {
+                // Put a job we had just reset back to deleted so it can be retried
+                if ($wasDeleted) {
+                    $this->jobService->updateJobData($jobKey, 'job_status_id', $this->statusService->deleted);
+                }
+                \Log::warning('Proxy sync: nothing to sync, TNJ not uploaded', ['jobKey' => $jobKey]);
+
+                return response()->json([
+                    'success'     => false,
+                    'tnj_missing' => true,
+                    'message'     => 'Please upload the tnj and sync after it completed.',
+                ]);
+            }
+
             if ($jobResponse->successful()) {
                 // IMPORTANT: Fetch the newly created job
                 $selectedJob = $this->jobService->getJobByJobKey($jobKey)->first();

@@ -411,7 +411,9 @@ $(document).ready(function () {
                     $overlay.fadeOut(200);
                     $btn.prop('disabled', false);
                     $btn.removeData('loading');
-                    alert('Sync failed: ' + (proxyResponse.message || 'Unknown error'));
+                    alert(proxyResponse.tnj_missing
+                        ? proxyResponse.message
+                        : 'Sync failed: ' + (proxyResponse.message || 'Unknown error'));
                 }
             },
             error: function (xhr, status, error) {

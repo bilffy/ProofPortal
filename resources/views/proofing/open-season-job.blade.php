@@ -214,10 +214,15 @@
                         });
                     } else {
                         console.error("Proxy sync failed:", proxyResponse);
+                        hideLoader();
+                        $btn.prop('disabled', false).removeData('loading');
+                        alert(proxyResponse.message || 'Sync failed.');
                     }
                 },
                 error: function () {
                     console.error("Proxy sync AJAX error.");
+                    hideLoader();
+                    $btn.prop('disabled', false).removeData('loading');
                 }
             });
         });
