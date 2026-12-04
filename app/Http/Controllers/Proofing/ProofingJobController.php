@@ -228,9 +228,33 @@ class ProofingJobController extends Controller
             $jobResponse = null;
             $folderResponse = null;
 
+            // Re-activate if deleted: purge old data and reset status BEFORE calling
+            // the sync service, so it no longer sees the job as deleted.
+            $wasDeleted = $selectedJob && $selectedJob->job_status_id == $this->statusService->deleted;
+            if ($wasDeleted) {
+                $tsFolderIds = $selectedJob->folders()->pluck('ts_folder_id')->toArray();
+                $tsJobId     = $selectedJob->ts_job_id;
+                $tsJobKey    = $selectedJob->ts_jobkey;
+                ActivityLogHelper::log(LogConstants::JOB_STATUS_CHANGED, [
+                    'jobkey' => $jobKey,
+                    'status' => $this->statusService->none
+                ], Auth::id());
+                $this->jobService->updateJobData($jobKey, 'job_status_id', $this->statusService->none);
+                if (!empty($tsFolderIds)) {
+                    DB::table('subjects')->whereIn('ts_folder_id', $tsFolderIds)->delete();
+                    DB::table('folder_subjects')->whereIn('ts_folder_id', $tsFolderIds)->delete();
+                    DB::table('images')->where('ts_job_id', $tsJobId)->delete();
+                    DB::table('changelogs')->where('ts_jobkey', $tsJobKey)->delete();
+                }
+                DB::table('group_positions')->where('ts_jobkey', $tsJobKey)->delete();
+                $selectedJob->folders()->delete();
+                $selectedJob->refresh();
+                \Log::info('Deleted job reset before sync', ['jobKey' => $jobKey]);
+            }
+
             $hasContent = $selectedJob ? ($selectedJob->folders()->exists() || $selectedJob->subjects()->exists()) : false;
 
-            if ($hasContent) {
+            if ($hasContent || $wasDeleted) {
                 $this->jobService->updateJobData($jobKey, 'force_sync', 1);
             }
             
@@ -255,30 +279,6 @@ class ProofingJobController extends Controller
                         'school_id' => $currentSchool->id,
                     ]);
                     $selectedJob->refresh();
-                }
-
-                // Re-activate if deleted
-                if ($selectedJob->job_status_id == $this->statusService->deleted) {
-                    $tsFolderIds = $selectedJob->folders()->pluck('ts_folder_id')->toArray(); 
-                    $tsJobId     = $selectedJob->ts_job_id;
-                    $tsJobKey    = $selectedJob->ts_jobkey;
-                    $rootUserId = Auth::id();
-                    ActivityLogHelper::log(LogConstants::JOB_STATUS_CHANGED, [
-                        'jobkey' => $jobKey,
-                        'status' => $this->statusService->none
-                        ], $rootUserId);
-                    $this->jobService->updateJobData($jobKey, 'job_status_id', $this->statusService->none);
-                    if (!empty($tsFolderIds)) {
-                        DB::table('subjects')->whereIn('ts_folder_id', $tsFolderIds)->delete();
-                        DB::table('folder_subjects')->whereIn('ts_folder_id', $tsFolderIds)->delete();
-                        DB::table('images')->where('ts_job_id', $tsJobId)->delete();
-                        DB::table('changelogs')->where('ts_jobkey', $tsJobKey)->delete();
-                    }
-    
-                    DB::table('group_positions')->where('ts_jobkey', $tsJobKey)->delete();
-    
-                    $selectedJob->folders()->delete();
-                    $selectedJob->refresh(); // Sync the model instance with the DB
                 }
 
                 // Only set default proof timeline dates when not already configured
