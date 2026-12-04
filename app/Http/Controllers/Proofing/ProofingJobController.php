@@ -196,8 +196,10 @@ class ProofingJobController extends Controller
         \Log::info('Proxy sync started', ['jobKey' => $jobKey]);
         $selectedJob = $this->jobService->getJobByJobKey($jobKey)->first();
 
-        // Job already exists: skip the sync and only assign it to the logged-in user
-        if ($selectedJob) {
+        // Job already exists: skip the sync and only assign it to the logged-in user.
+        // Deleted jobs are NOT skipped: they fall through to the full re-sync,
+        // which purges the old data and re-activates the job.
+        if ($selectedJob && $selectedJob->job_status_id != $this->statusService->deleted) {
             JobUser::firstOrCreate([
                 'user_id'   => Auth::id(),
                 'ts_job_id' => $selectedJob->ts_job_id
