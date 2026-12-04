@@ -259,6 +259,12 @@ class ProofingJobController extends Controller
             }
             
             $jobResponse = $client->get("{$baseUrl}/jobs/sync/{$jobKey}");
+            \Log::info('jobs/sync response', [
+                'jobKey' => $jobKey,
+                'url'    => "{$baseUrl}/jobs/sync/{$jobKey}",
+                'status' => $jobResponse->status(),
+                'body'   => $jobResponse->body(),
+            ]);
 
             if ($jobResponse->successful()) {
                 // IMPORTANT: Fetch the newly created job
