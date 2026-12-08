@@ -133,7 +133,7 @@
                                 <tbody>
                                     @foreach($schoolNameChange as $change)
                                     <tr>
-                                        <td>{{ $change->change_from }}</td>
+                                        <td>{{ $change->change_to ?: $change->change_from }}</td>
                                         <td>{{ $change->external_issue_name }}</td>
                                         <td>{{ $change->notes }}</td>
                                         <td>{{ $change->change_datetime ? \Carbon\Carbon::parse($change->change_datetime)->format('Y-m-d H:i:s') : '' }}</td>
