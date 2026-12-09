@@ -246,6 +246,8 @@ class ProofingJobController extends Controller
                     DB::table('images')->where('ts_job_id', $tsJobId)->delete();
                     DB::table('changelogs')->where('ts_jobkey', $tsJobKey)->delete();
                 }
+                $this->jobService->updateJobData($jobKey, 'ts_jobSchoolName', null);
+                $this->jobService->updateJobData($jobKey, 'ts_jobPhotoDate', null);
                 DB::table('group_positions')->where('ts_jobkey', $tsJobKey)->delete();
                 $selectedJob->folders()->delete();
                 $selectedJob->refresh();
