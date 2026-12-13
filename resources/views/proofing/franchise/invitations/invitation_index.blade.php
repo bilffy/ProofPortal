@@ -102,13 +102,13 @@
             {{-- @if(Auth::user()->hasRole($hasRolesData)) --}}
             @if($continue === 0)
                 <div class="row">
-                    <div class="col-md-6 m-auto">
-                        <div class="card">
+                    <div class="col-md-6">
+                        <div class="card proofing-box">
                             <div class="card-header">
                                 @if($role === 'photocoordinator')
-                                    <legend>Assign a Photo-Coordinator</legend>
+                                    Assign a Photo-Coordinator
                                 @elseif($role === 'teacher')
-                                    <legend>Assign a Teacher</legend>
+                                    Assign a Teacher
                                 @endif
                             </div>
                             <div class="card-body">
@@ -131,7 +131,7 @@
                                 @endif
                                 <div class="row">
                                     <div class="col-12">
-                                        <table class="table table-responsive-sm table-sm">
+                                        <table class="proofing-table">
                                             <thead>
                                                 <tr>
                                                     <th>School</th>

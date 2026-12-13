@@ -20,13 +20,6 @@
     div.dataTables_wrapper div.dataTables_length select{
         width:75px;
     }
-    #searchData thead th, 
-    .card-header strong {
-        color: #808080;
-    }
-    #schools-table thead th {
-        color: #808080;
-    }
 </style>
 @stop
 
@@ -94,42 +87,35 @@
                         <div class="card">
                             <div class="card-header">
                                 <!-- Combined into a single line wrapper -->
-                                <div class="mb-4">
-                                    <h5 class="text-black d-inline mr-2">Your Unsynced Jobs</h5>
-                                    <span class="text-muted">
-                                        - There are
-                                        <strong>@if($tsJobs){{$tsJobs->count()}}@endif</strong>
-                                        Jobs to be synced.
-                                    </span>
-                                </div>
-                                <div class="row mt-3 mb-3">
-                                    <div class="col-lg-6">
-                                        <div class="form-group">
-                                            <input type="search" class="form-control" id="schools-table_filter" placeholder="Start typing a Job name to filter by...">
-                                        </div>
-                                        <div id="school-name-filter-feedback">
-                                        </div>
+                                <div class="proofing-table-header mb-3">
+                                    <div>
+                                        <h5 class="text-black d-inline mr-2">Your Unsynced Jobs</h5>
+                                        <span class="text-muted">
+                                            - There are
+                                            <strong>@if($tsJobs){{$tsJobs->count()}}@endif</strong>
+                                            Jobs to be synced.
+                                        </span>
                                     </div>
+                                    <div><x-proofing.table-search id="schools-table_filter" placeholder="Start typing a Job name to filter by..." /></div>
                                 </div>
                             </div>
                             <div class="card-body">
                                 <div class="row">
                                     <div class="col-12">
-                                        <p>Click headings to sort by that column.</p>
-                                            <table id="schools-table" class="table table-bordered table-striped table-sm hide-until-ready">
+                                            <table id="schools-table" class="proofing-table hide-until-ready">
                                                 <thead>
                                                     <tr>
                                                         <th scope="col" style="width: 70px; max-width: 70px; white-space: nowrap;">
-                                                            <i class="fa fa-sort"></i> ID
+                                                            ID
                                                         </th>
                                                         <th scope="col">
-                                                            <i class="fa fa-sort"></i> Job Key
+                                                            Job Key
                                                         </th>
                                                         <th scope="col">
-                                                            <i class="fa fa-sort"></i> Job
+                                                            Job
                                                         </th>
                                                         <th scope="col">
-                                                            <i class="fa fa-sort"></i> Season
+                                                            Season
                                                         </th>
                                                         <th scope="col">
                                                             Actions
@@ -186,7 +172,8 @@
                         <div class="card">
                             <div class="card-header">
                                 <!-- Combined into a single line wrapper -->
-                                <div class="mb-4">
+                                <div class="proofing-table-header mb-3">
+                                <div>
                                     <h5 class="text-black d-inline mr-2">Your Synced (Active) Jobs</h5>
                                     <span class="text-muted">
                                         - There are 
@@ -199,52 +186,44 @@
                                         Show Archived Jobs
                                     </span>
                                 </div>
-                                <!-- Filter Row below -->
-                                <div class="row mt-3 mb-3">
-                                    <div class="col-lg-6">
-                                        <div class="form-group">
-                                            <input type="search" class="form-control" id="searchData_filter" placeholder="Start typing a Job name to filter by...">
-                                        </div>
-                                        <div id="school-name-filter-feedback"></div>
-                                    </div>
-                                </div>
+                                <div><x-proofing.table-search id="searchData_filter" placeholder="Start typing a Job name to filter by..." /></div>
+                            </div>
                             </div>
                             <div class="card-body">
                                 <div class="row">
                                     <div class="col-12">
-                                        <p>Click headings to sort by that column.</p>
-                                        <table id="searchData" class="table table-bordered table-sm hide-until-ready">
+                                        <table id="searchData" class="proofing-table hide-until-ready">
                                             <thead>
                                                 <!-- Table Headings-->
                                                 <tr>
                                                     <th scope="col">
-                                                        <i class="fa fa-sort"></i> ID
+                                                        ID
                                                     </th>
                                                     <th scope="col">
-                                                        <i class="fa fa-sort"></i> Job Key
+                                                        Job Key
                                                     </th>
                                                     <th scope="col">
-                                                        <i class="fa fa-sort"></i> Job
+                                                        Job
                                                     </th>
                                                     <th scope="col">
-                                                        <i class="fa fa-sort"></i> Season
+                                                        Season
                                                     </th>
                                                     <th scope="col">
-                                                        <i class="fa fa-sort"></i> Job Proofing Status
+                                                        Job Proofing Status
                                                     </th>
                                                     <th scope="col">
-                                                        <i class="fa fa-sort"></i> Folder Proofing Statuses
+                                                        Folder Proofing Statuses
                                                     </th>
                                                     <th scope="col">
-                                                        <i class="fa fa-sort"></i> <span class="text-success fa fa-play"></span>
+                                                        <span class="text-success fa fa-play"></span>
                                                         Proofing Start
                                                     </th>
                                                     <th scope="col">
-                                                        <i class="fa fa-sort"></i> <span class="text-warning fa fa-circle"></span>
+                                                        <span class="text-warning fa fa-circle"></span>
                                                         Proofing Warning
                                                     </th>
                                                     <th class="idx-review-due-start" scope="col">
-                                                        <i class="fa fa-sort"></i> <span class="text-danger fa fa-stop"></span>
+                                                        <span class="text-danger fa fa-stop"></span>
                                                         Proofing Due
                                                     </th>
                                                     <th scope="col">
@@ -302,10 +281,17 @@
                                                             <td class="@if($proofDue && Carbon::today()->gte($proofDue)) text-danger alert-link @endif">
                                                                 @if($proofDue){{ $proofDue->format('Y-m-d') }}@endif
                                                             </td>
-                                                            <td>
-                                                                <a href="#" id="open-job-link" data-job="{{ $jobKeyHash }}">Open Job</a> |
-                                                                <a href="{{ URL::signedRoute('config-job', ['hash' => $jobKeyHash]) }}">Configure</a> |
-                                                                <a href="#" class="archive-job" data-job="{{ $jobIdHash }}" data-name="{{ $activeSyncJob->ts_jobname }}">Archive</a>
+                                                            <td class="text-center">
+                                                                <div class="row-actions">
+                                                                    <button type="button" class="row-actions-toggle" aria-label="Actions" aria-haspopup="true" aria-expanded="false">
+                                                                        <i class="fa fa-ellipsis px-2"></i>
+                                                                    </button>
+                                                                    <div class="row-actions-menu">
+                                                                        <a href="#" id="open-job-link" data-job="{{ $jobKeyHash }}">Open Job</a>
+                                                                        <a href="{{ URL::signedRoute('config-job', ['hash' => $jobKeyHash]) }}">Configure</a>
+                                                                        <a href="#" class="archive-job" data-job="{{ $jobIdHash }}" data-name="{{ $activeSyncJob->ts_jobname }}">Archive</a>
+                                                                    </div>
+                                                                </div>
                                                             </td>
                                                         </tr>
                                                     @endif

@@ -109,6 +109,15 @@
 @endsection
 
 @section('content')
+
+    <x-tabs.tabContainer tabsWrapper="emailsCategoryTabsContent">
+        <x-tabs.tab id="tab-proofing" :isActive="true">{{ __('Proofing') }}</x-tabs.tab>
+        <x-tabs.tab id="tab-invitation" :isActive="false">{{ __('User Invitation') }}</x-tabs.tab>
+        {{-- Promotional Products tab hidden for now (its content below is commented out too).
+        <x-tabs.tab id="tab-ordering" :isActive="false">{{ __('Promotional Products') }}</x-tabs.tab>
+        --}}
+    </x-tabs.tabContainer>
+
     {{-- Same heading row as /school: title on the left, search box on the right. One search box filters
          the visible tab's table (both tables listen to it). --}}
     <div class="py-4 flex items-center justify-between">
@@ -134,14 +143,6 @@
             @endif
         </div>
     </div>
-
-    <x-tabs.tabContainer tabsWrapper="emailsCategoryTabsContent">
-        <x-tabs.tab id="tab-proofing" :isActive="true">{{ __('Proofing') }}</x-tabs.tab>
-        <x-tabs.tab id="tab-invitation" :isActive="false">{{ __('User Invitation') }}</x-tabs.tab>
-        {{-- Promotional Products tab hidden for now (its content below is commented out too).
-        <x-tabs.tab id="tab-ordering" :isActive="false">{{ __('Promotional Products') }}</x-tabs.tab>
-        --}}
-    </x-tabs.tabContainer>
 
     <x-tabs.tabContentContainer id="emailsCategoryTabsContent">
         <x-tabs.tabContent id="tab-proofing">

@@ -7,6 +7,9 @@
     <link rel="stylesheet" href="{{ asset('proofing-assets/custom/validate.css') }}">
 
     <style>
+        /* Keep checkboxes on the same line in every column (the Sort Order text under one of them must not shift it). */
+        .fixed-table tbody td { vertical-align: top; }
+        .fixed-table tbody td:first-child > div { margin-top: .5rem !important; }
 
         .table-fixed-header {
             position: relative;
@@ -18,7 +21,7 @@
         .table-fixed-header thead th {
             position: sticky;
             top: 0;
-            background: #F0F3F5;
+            background: #fff;
             z-index: 10;
 
             /* ✅ SINGLE border that stays visible */
@@ -37,6 +40,10 @@
         /* If you still want separation line under header, use this instead */
         .table-fixed-header thead tr {
             box-shadow: 0 2px 0 #dee2e6;
+        }
+
+        .table-fixed-header thead tr:nth-child(2) th {
+            top: 45px;
         }
 
         .progress {
@@ -88,22 +95,34 @@
 
         /*table folder config adjustments*/
         .fixed-table {
-            table-layout: fixed;
+            table-layout: auto;
             width: 100%;
+            min-width: 1700px;
         }
-
-        /* Folder column */
         .fixed-table th:first-child,
         .fixed-table td:first-child {
-            width: 180px;
+            min-width: 180px;
+            white-space: nowrap;
         }
-
-        /* All checkbox columns */
-        .fixed-table th:not(:first-child):not(.group-image-col),
-        .fixed-table td:not(:first-child):not(.group-image-col) {
-            width: 90px;
+        .fixed-table th:not(:first-child),
+        .fixed-table td:not(:first-child) {
+            min-width: 110px;
+            padding-left: 0.5rem;
+            padding-right: 0.5rem;
         }
-
+        .fixed-table .group-image-col {
+            min-width: 140px;
+        }
+        /* Header rules are drawn as inset shadows (not borders) so they stay visible while the sticky header scrolls */
+        .fixed-table thead th { border-top: 0 !important; }
+        .fixed-table thead tr:first-child th { box-shadow: inset 0 1px 0 #d4d4d4; }
+        .fixed-table thead tr:first-child th.col-group-head { border-bottom: 0 !important; box-shadow: inset 0 1px 0 #d4d4d4, inset 0 -1px 0 #d4d4d4; }
+        .fixed-table thead tr:first-child th.col-divider-right { box-shadow: inset 0 1px 0 #d4d4d4, inset -1px 0 0 #d4d4d4; }
+        .fixed-table thead tr:first-child th.col-group-head.col-divider-left { box-shadow: inset 0 1px 0 #d4d4d4, inset 0 -1px 0 #d4d4d4, inset 1px 0 0 #d4d4d4; }
+        .fixed-table thead tr:nth-child(2) th.col-divider-left { box-shadow: inset 1px 0 0 #d4d4d4; }
+        .fixed-table td .btn {
+            white-space: nowrap;
+        }
         /*table folder config adjustments*/
 
     </style> 
@@ -286,7 +305,7 @@
 
         <div class="row">
             <div class="col-12 m-auto">
-                <div class="card">
+                <div class="card proofing-box">
                     <div class="card-header">
                         <legend>{{ __('School Configuration') }}</legend>
                     </div>

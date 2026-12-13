@@ -3,24 +3,34 @@
 @section('title', 'Change Proofing Statuses')
 
 @section('css')
+<style>
+    @include('proofing.franchise.emails._page_search_styles')
+    .folder-status-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .folder-status-controls { display: flex; align-items: center; gap: 0.75rem; }
+    .folder-status-row .emails-page-select { min-width: 20rem; }
+</style>
 
 @stop
 
 @section('content')
 
 @if(Session::has('selectedJob') && Session::has('selectedSeason'))
+    @php
+        $doneUrl = $selectedJob ? URL::signedRoute('proofing.dashboard', ['hash' => Crypt::encryptString($selectedJob->ts_jobkey)]) : route('proofing');
+    @endphp
     <div class="row">
-        <div class="col-md-12 col-xl-8 m-xl-auto">
+        <div class="col-lg-12">
             <div class="reports">
-                <div class="card">
+                <div class="py-4 mb-5 flex items-center justify-between">
+                    <h3 class="text-2xl">{{ __('Change Proofing Statuses') }}</h3>
+                    <a href="{{ $doneUrl }}" class="btn btn-primary">{{ __('Done') }}</a>
+                </div>
+                <div class="card proofing-box mb-4">
                     <div class="card-header">
-                        <legend>{{ __('Change Proofing Statuses') }}</legend>
+                        {{ __('Alter the Review Status of the Job') }}
                     </div>
                     <div class="card-body">
-                        <p class="mb-1">
-                            Alter the Review Status of the Job.
-                        </p>
-                        <table class="table table-bordered table-striped table-sm mb-5">
+                        <table class="proofing-table">
                             <thead>
                             <tr>
                                 <th scope="col">{{ __('Job Name') }}</th>
@@ -60,33 +70,30 @@
                             </tr>
                             </tbody>
                         </table>
+                    </div>
+                </div>
 
-                        
+                <div class="card proofing-box">
+                    <div class="card-header">
                         @if($selectedJob->reviewStatuses->id === $locked || $selectedJob->reviewStatuses->id === $archived)
-                            <p class="mb-3"><span class="alert alert-warning p-1">To Unlock the Folder, you need to unlock the Job.</span></p>
+                            <span class="alert alert-warning p-1 mb-0">To Unlock the Folder, you need to unlock the Job.</span>
                         @else
-                            <p class="mb-1">Alter the Review Status of the Folder.</p>
-                        
-                            <div class="row mb-3">
-                                <div class="col-12">
-                                    <div class="row">
-                                        <div class="col-3">
-                                            <select id="folder_status" name="folder_status" class="form-control">
-                                                <option value="">--Please Select Folder Status--</option>
-                                                @foreach ($reviewStatusesNewList as $key => $reviewStatusesNewItem)
-                                                    <option value="{{ $key }}">{{ $reviewStatusesNewItem }}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                        <div class="col-4">
-                                            <a href="#" class="btn btn-primary" data-job = "{{ $jobIdHash }}" id="change-folder-status">Apply</a>
-                                        </div>
-                                    </div>
+                            <div class="folder-status-row">
+                                <span>{{ __('Alter the Review Status of the Folder') }}</span>
+                                <div class="folder-status-controls">
+                                    <select id="folder_status" name="folder_status" class="emails-page-select">
+                                        <option value="">--Please Select Folder Status--</option>
+                                        @foreach ($reviewStatusesNewList as $key => $reviewStatusesNewItem)
+                                            <option value="{{ $key }}">{{ $reviewStatusesNewItem }}</option>
+                                        @endforeach
+                                    </select>
+                                    <a href="#" class="btn btn-primary" data-job = "{{ $jobIdHash }}" id="change-folder-status">Apply</a>
                                 </div>
                             </div>
                         @endif
-                            
-                        <table class="table table-bordered table-striped table-sm">
+                    </div>
+                    <div class="card-body">
+                        <table class="proofing-table" id="folder-table">
                             <thead>
                             <tr>
                                 @if($selectedJob->reviewStatuses->id !== $locked && $selectedJob->reviewStatuses->id !== $archived)
@@ -99,7 +106,7 @@
                             </thead>
                             <tbody>
                             @foreach ($selectedFolders as $folder)
-                                <tr>
+                                <tr class="folder-row">
                                     @if($selectedJob->reviewStatuses->id !== $locked && $selectedJob->reviewStatuses->id !== $archived)
                                         <td class="align-middle text-center"><input type="checkbox" value="{{ Crypt::encryptString($folder->ts_folder_id) }}" class="mt-2 ml-0 mr-0 folder-checkbox"></td>
                                     @endif
@@ -131,9 +138,7 @@
                             @endforeach
                             </tbody>
                         </table>
-                    </div>
-                    <div class="card-footer">
-                        <a @if($selectedJob) href="{{ URL::signedRoute('proofing.dashboard', ['hash' => Crypt::encryptString($selectedJob->ts_jobkey)]) }}" @else href="{{ route('proofing') }}" @endif class="btn btn-primary float-right">{{ __('Done') }}</a>
+                        <div class="proofing-pager" id="folder-pager"></div>
                     </div>
                 </div>
             </div>
@@ -145,5 +150,11 @@
 @endsection
 
 @section('js')
+<script src="{{ URL::asset('proofing-assets/js/proofing/proofing-pager.js') }}"></script>
+<script>
+    $(document).ready(function () {
+        proofingPaginate({ rows: '#folder-table tbody tr.folder-row', pager: '#folder-pager', perPage: 10 });
+    });
+</script>
 <script src="{{ URL::asset('proofing-assets/js/proofing/checkbox_proofing_status.js') }}"></script>
 @stop

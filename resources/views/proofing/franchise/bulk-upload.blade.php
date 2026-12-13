@@ -4,6 +4,28 @@
 @section('css')
     <link href="{{ asset('proofing-assets/vendors/dropzone-5.7.0/dist/min/basic.min.css') }}" rel="stylesheet">
     <link href="{{ asset('proofing-assets/vendors/dropzone-5.7.0/dist/min/dropzone.min.css') }}" rel="stylesheet">
+    <link href="{{ URL::asset('proofing-assets/plugins/select2/css/select2.min.css') }}" rel="stylesheet" />
+    <style>
+        /* Select2 look matches 'Select School' on livewire/bulk-invite-users */
+        .proofing-table .select2-container .select2-selection--single {
+            height: 46px;
+            border: 1px solid #D9DDE2;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            padding: 0.25rem 0.5rem;
+            background: #fff;
+        }
+        .proofing-table .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 1.4;
+            color: #273444;
+            padding-left: 0.35rem;
+        }
+        .proofing-table .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 44px;
+            right: 6px;
+        }
+    </style>
 @stop
 
 @php
@@ -12,10 +34,6 @@
 
 @section('content')
     @if(Session::has('selectedJob') && Session::has('selectedSeason'))
-
-    @if (Session::has('error'))
-        @include('proofing.franchise.flash-error', ['message' => Session::get('error')])
-    @endif
 
         {{-- Check user role --}}
         {{-- @if (auth()->user()->hasAnyRole(['superadmin', 'admin', 'franchise'])) --}}
@@ -31,34 +49,34 @@
                 <h3 class="text-2xl">{{ __(':school Bulk Upload Group Images', ['school' => $selectedJob->ts_jobname]) }}</h3>
             </div>
 
-            <div class="row mb-3">
-                <div class="col-12 m-auto">
-                    <a href="#" id="cancel-upload" class="btn btn-secondary float-right pl-4 pr-4"
-                        data-cancel="true" 
-                        data-upload_session="{{ $uploadSession }}"
-                        data-redirect-url="{{ URL::signedRoute('proofing.dashboard', ['hash' => $jobHash]) }}">
-                        {{ __('Cancel') }}
-                    </a>
-                </div>
-            </div>
+            @php
+                $cancelUrl = URL::signedRoute('proofing.dashboard', ['hash' => $jobHash]);
+            @endphp
 
             @if($step === 'upload')
                 <div class="row">
                     <div class="col-lg-12 m-auto">
                         <div class="folders index">
-                            <div class="card">
+                            <div class="card proofing-box">
                                 <div class="card-header">
-                                    <i class="fa fa-upload"></i> {{ __('Bulk Upload Group Images') }}
+                                    {{ __('Bulk Upload Group Images') }}
                                 </div>
                                 <div class="card-body">
-                                    <p class="mb-0">Upload Instructions</p>
-                                    <ul class="list-disc pl-5">
-                                        <li>Drag multiple files from Windows Explorer or OSX Finder.</li>
-                                        <li>JPG and PNG images only - other files will be rejected including zip files.</li>
-                                        <li>There is a 15MB size limit per image.</li>
-                                        <li>Match Images to Folders in the next step.</li>
-                                    </ul>
-        
+                                    <div id="info-note-banner" class="info-note-banner w-50 mb-4 p-4" role="status" aria-live="polite">
+                                        <div class="jobs-archive-left">
+                                            <div class="min-w-0">
+                                                <div class="flex flex-wrap items-center gap-2 mb-2">
+                                                    <span class="info-note-heading">Upload Instructions</span>
+                                                </div>
+                                                    <ul class="list-disc pl-5">
+                                                        <li>Drag multiple files from Windows Explorer or OSX Finder.</li>
+                                                        <li>JPG and PNG images only - other files will be rejected including zip files.</li>
+                                                        <li>There is a 15MB size limit per image.</li>
+                                                        <li>Match Images to Folders in the next step.</li>
+                                                    </ul>
+                                            </div>
+                                        </div>
+                                    </div>
                                     {{-- Laravel form --}}
                                     <form method="POST" action="{{ route('groupImage.upload') }}" class="dropzone" id="dropzone-bulk-upload">
                                         @csrf
@@ -68,8 +86,12 @@
                                 </div>
                                 <div class="card-footer">
                                     <div class="row">
-                                        <div class="col-12 m-auto">
-                                            <a href="{{$groupImageMatchLocation}}" class="btn btn-primary float-right pl-4 pr-4"
+                                        <div class="col-12 m-auto d-flex justify-content-end align-items-center" style="gap:12px;">
+                                            <a href="#" id="cancel-upload" class="btn-cancel-outline"
+                                                data-cancel="true"
+                                                data-upload_session="{{ $uploadSession }}"
+                                                data-redirect-url="{{ $cancelUrl }}">{{ __('Cancel') }}</a>
+                                            <a href="{{$groupImageMatchLocation}}" class="btn btn-primary btn-rounded"
                                             data-match="true" data-upload_session="{{ $uploadSession }}">
                                                 {{ __('Next') }}
                                             </a>
@@ -86,26 +108,34 @@
                 <div class="row">
                     <div class="col-lg-12 m-auto">
                         <div class="folders index">
-                            <div class="card">
+                            <div class="card proofing-box">
                                 <div class="card-header">
-                                    <i class="fa fa-exchange"></i> {{ __('Match Images to Folders') }}
+                                    {{ __('Match Images to Folders') }}
                                 </div>
                                 <div class="card-body">
-                                    <p class="mb-0">Matching Instructions</p>
-                                    <ul class="list-disc pl-5">
-                                        <li>Pattern matching finds the closest match between Group Image and Folder names.</li>
-                                        <li>Select a Folder for each Group Image.</li>
-                                        <li>New Group Images will replace previously uploaded ones.</li>
-                                        <li>Select 'Discard Image' or 'No Match' for mistakes.</li>
-                                    </ul>
+                                    <div id="info-note-banner" class="info-note-banner w-50 mb-4 p-4" role="status" aria-live="polite">
+                                        <div class="jobs-archive-left">
+                                            <div class="min-w-0">
+                                                <div class="flex flex-wrap items-center gap-2 mb-2">
+                                                    <span class="info-note-heading">Matching Instructions</span>
+                                                </div>
+                                                    <ul class="list-disc pl-5">
+                                                        <li>Pattern matching finds the closest match between Group Image and Folder names.</li>
+                                                        <li>Select a Folder for each Group Image.</li>
+                                                        <li>New Group Images will replace previously uploaded ones.</li>
+                                                        <li>Select 'Discard Image' or 'No Match' for mistakes.</li>
+                                                    </ul>
+                                            </div>
+                                        </div>
+                                    </div>
         
                                     <div class="row">
-                                        <div class="col-lg-8 col-xl-6 m-auto">
-                                            <table class="table table-bordered table-striped table-sm">
+                                        <div class="col-lg-8 col-xl-6">
+                                            <table class="proofing-table">
                                                 <thead>
                                                 <tr>
-                                                    <th class="idx-image text-center" scope="col" width="40%">Group Image</th>
-                                                    <th class="idx-folder text-center" scope="col">Folder</th>
+                                                    <th class="idx-image" scope="col" width="40%">Group Image</th>
+                                                    <th class="idx-folder" scope="col">Folder</th>
                                                 </tr>
                                                 </thead>
                                                 <tbody>
@@ -152,7 +182,7 @@
                                                             <p class="text-center mb-2">{{ $imageName }}</p>
                                                         </td>
                                                         <td class="idx-folder align-middle">
-                                                            <select class="form-control folder-select"
+                                                            <select class="folder-select" style="width:100%"
                                                                     data-artifact-token="{{ $image }}">
                                                                 @foreach ($folderList as $key => $name)
                                                                     <option value="{{ $key }}" @selected($key === $matchedFolderKey)>
@@ -171,12 +201,16 @@
                                 <div class="card-footer">
                                     <div class="row">
                                         <div class="col-12 m-auto">
-                                            <form id="folder-matching-form" method="POST" action="{{ route('groupImage.submit') }}">
+                                            <form id="folder-matching-form" method="POST" action="{{ route('groupImage.submit') }}" class="d-flex justify-content-end align-items-center" style="gap:12px;">
                                                 @csrf
                                                 <input type="hidden" name="upload_session" value="{{ $uploadSession }}">
                                                 <input type="hidden" name="jobHash" value="{{ $jobHash }}">
                                                 <input type="hidden" name="artifact-to-folder-map" value="">
-                                                <button type="submit" class="btn btn-primary float-right pl-4 pr-4">{{ __('Submit') }}</button>
+                                                <a href="#" id="cancel-upload" class="btn-cancel-outline"
+                                                data-cancel="true"
+                                                data-upload_session="{{ $uploadSession }}"
+                                                data-redirect-url="{{ $cancelUrl }}">{{ __('Cancel') }}</a>
+                                                <button type="submit" class="btn btn-primary btn-rounded">{{ __('Submit') }}</button>
                                             </form>
                                         </div>
                                     </div>
@@ -194,6 +228,7 @@
 
 @section('js')
     <script src="{{ asset('proofing-assets/vendors/dropzone-5.7.0/dist/min/dropzone.min.js') }}"></script>
+    <script src="{{ URL::asset('proofing-assets/plugins/select2/js/select2.min.js') }}"></script>
     <script>
         // Re-encode before upload: Cloudflare WAF sometimes 403s specific camera JPEGs
         // (cf-mitigated: challenge) when raw multipart bodies contain false-positive patterns.
@@ -402,6 +437,8 @@
             }
         };
         $(document).ready(function () {
+            $('.folder-select').select2({ width: '100%' });
+
             $('#folder-matching-form').on('submit', function (e) {
                 e.preventDefault(); // Prevent default form submission
 

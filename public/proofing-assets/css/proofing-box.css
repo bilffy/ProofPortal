@@ -1,0 +1,25 @@
+/* Shared boxed section: add "proofing-box" to a .card (border, white background, header divider).
+   Specific enough to override proofing-table.css, which strips the border of a card holding a .proofing-table.
+   Add "border-danger" as well for a red box (Danger Zone). */
+body .card.proofing-box {
+    background: #fff;
+    border-width: 1px;
+    border-style: solid;
+    box-shadow: none;
+}
+body .card.proofing-box:not(.border-danger) { border-color: rgba(0, 0, 0, .125); }
+/* Header/body stay transparent so they don't paint over the card's rounded corners. */
+/* Header styling matches the order page's "order-box-head" / "order-box-title" (e.g. Print Specifications). */
+body .card.proofing-box .card-header {
+    background: transparent;
+    border-bottom: 1px solid #c2cfd6;
+    padding: .75rem 1.25rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #000;
+}
+body .card.proofing-box.border-danger .card-header { border-bottom-color: #dc3545; }
+body .card.proofing-box .card-body {
+    background: transparent;
+    padding: 1.25rem;
+}

@@ -2,7 +2,6 @@
 @section('title', 'View Changes')
 
 @section('css')
-
 @stop
 
 @section('content')
@@ -41,15 +40,15 @@
             <div class="row">
                 <div class="col-lg-12">
                     <div class="schools index">
-                        <div class="card">
+                        <div class="card proofing-box">
                             <div class="card-header">
-                                <i class="fa fa-align-justify"></i> {{ __('Changes to Classes') }}
+                                {{ __('Changes to Classes') }}
                             </div>
                             <div class="card-body">
                                 <p class="mb-3">The following is a list of changes to all Classes. Changes are grouped by class and
                                     listed in chronological order - most recent changes at the bottom.</p>
             
-                                <table id="classes-table" class="table table-bordered table-sm">
+                                <table id="classes-table" class="proofing-table">
                                     <thead>
                                         <!-- Table Headings-->
                                         <tr>
@@ -115,12 +114,12 @@
         @if (count($schoolNameChange) !== 0)
             <div class="row">
                 <div class="col-lg-12">
-                    <div class="card">
+                    <div class="card proofing-box">
                         <div class="card-header">
-                            <i class="fa fa-align-justify"></i> {{ __('Verify School Name') }}
+                            {{ __('Verify School Name') }}
                         </div>
                         <div class="card-body">
-                            <table class="table table-bordered table-striped table-sm">
+                            <table class="proofing-table">
                                 <thead>
                                     <tr>
                                         <th scope="col">School Name</th>
@@ -151,9 +150,9 @@
         @if (count($subjectChanges) !== 0)
             <div class="row">
                 <div class="col-lg-12">
-                    <div class="card">
+                    <div class="card proofing-box">
                         <div class="card-header">
-                            <i class="fa fa-align-justify"></i> {{ __('Changes to People') }}
+                            {{ __('Changes to People') }}
                         </div>
                         <div class="card-body">
                             <p class="mb-3">The following is a list of all changes to all People. Changes are listed in chronological order - most recent changes at the bottom.</p>
@@ -165,7 +164,7 @@
                                 @endforeach
                             </p>
             
-                            <table id="people-table" class="table table-bordered table-striped table-sm mt-3">
+                            <table id="people-table" class="proofing-table mt-3">
                                 <thead>
                                     <tr>
                                         <th scope="col">Class</th>

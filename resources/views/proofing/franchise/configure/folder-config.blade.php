@@ -1,183 +1,86 @@
+
 <div class="row">
     <div class="col-12 m-auto">
-        <div class="card">
+        <div class="card proofing-box">
             <div class="card-header">
                 <legend><?= __('Folder Configuration') ?></legend>
             </div>
             <div class="card-body">
-                <p class="mb-0">
-                    Visible for Proofing
-                </p>
-                <ul class="list-disc pl-5">
-                    <li>
-                        Selecting this option will show/hide the Folder from Photo Coordinators and Teachers.
-                    </li>
-                    <li class="" data-count="is-visible-for-proofing">
-                       <span data-count="is-visible-for-proofing-active">{{$isVisibleForProofingCounter['true']}}</span> Folders marked as visible for proofing, <span data-count="is-visible-for-proofing-inactive">{{$isVisibleForProofingCounter['false']}}</span> Folders marked as invisible.
-                    </li>
-                </ul>
-
-                <p class="mb-0">
-                    Show Portraits Step
-                </p>
-                <ul class="list-disc pl-5">
-                    <li>
-                        Selecting this option will show/hide the Portrait Photos wizard step.
-                    </li>
-                    <li class="" data-count="is-edit-portraits">
-                       <span data-count="is-edit-portraits-active">{{$isEditPortraitsCounter['true']}}</span> Folders marked as having Portrait Photos wizard step, <span data-count="is-edit-portraits-inactive">{{$isEditPortraitsCounter['false']}}</span> Folders marked as not having Portrait Photos wizard step.
-                    </li>
-                </ul>
-
-                <p class="mb-0">
-                    <!-- Has Salutation/Job Title -->
-                    Has Job Title
-                </p>
-                <ul class="list-disc pl-5">
-                    <!-- <li>
-                        The Salutation is being pulled from the TNJ portrait section.
-                    </li> -->
-                    <li>
-                        The Job Title is being pulled from the TNJ portrait section.
-                    </li>
-                    <!-- <li>
-                        Selecting this option will show/hide the Salutation/Job Title fields.
-                    </li> -->
-                    <li>
-                        Selecting this option will show/hide the Job Title fields.
-                    </li>
-                    <!-- <li>
-                       <span data-count="is-edit-salutation-active">{{$isEditSalutationCounter['true']}}</span> Folders marked as having Salutation field editable, <span data-count="is-edit-salutation-inactive">{{$isEditSalutationCounter['false']}}</span> Folders marked as Salutation field not editable.
-                    </li> -->
-                    <li>
-                       <span data-count="is-edit-job-title-active">{{$isEditJobTitleCounter['true']}}</span> Folders marked as having Job Title field editable, <span data-count="is-edit-job-title-inactive">{{$isEditJobTitleCounter['false']}}</span> Folders marked Job Title field not editable.
-                    </li>
-                </ul>
-
-                <p class="mb-0">
-                    Show Salutation in Portraits
-                </p>
-                <ul class="list-disc pl-5">
-                    <li>
-                        The Salutation is being pulled from the TNJ portrait section.
-                    </li>
-                    <li>
-                        Selecting this option will show/hide the Salutation in Portrait Photos wizard step.
-                    </li>
-                    <li class="" data-count="is-edit-job-show-salutation-portrait">
-                       <span data-count="is-edit-job-show-salutation-portrait-active">{{$isEditJobShowSalutationPortraitCounter['true']}}</span> Folders marked as having Salutation in Portrait Photos wizard step, <span data-count="is-edit-job-show-salutation-portrait-inactive">{{$isEditJobShowSalutationPortraitCounter['false']}}</span> Folders marked as not having Salutation in Portrait Photos wizard step.
-                    </li>
-                </ul>
-
-                <p class="mb-0">
-                    Show Prefix & Suffix in Portraits
-                </p>
-                <ul class="list-disc pl-5">
-                    <li>
-                        The Prefix and Suffix are being pulled from the TNJ group names.
-                    </li>
-                    <li>
-                        Selecting this option will show/hide the Prefix & Suffix in Portrait Photos wizard step.
-                    </li>
-                    <li class="" data-count="is-edit-job-prefix-suffix-portrait">
-                       <span data-count="is-edit-job-prefix-suffix-portrait-active">{{$isEditJobPrefixSuffixPortraitCounter['true']}}</span> Folders marked as having Prefix & Suffix in Portrait Photos wizard step, <span data-count="is-edit-job-prefix-suffix-portrait-inactive">{{$isEditJobPrefixSuffixPortraitCounter['false']}}</span> Folders marked as not having Prefix & Suffix in Portrait Photos wizard step.
-                    </li>
-                </ul>
-
-                <p class="mb-0">
-                    Show Group Step
-                </p>
-                <ul class="list-disc pl-5">
-                    <li>
-                        Selecting this option will show/hide the Group Photo wizard step.
-                    </li>
-                    <li class="" data-count="is-edit-group">
-                       <span data-count="is-edit-group-active">{{$isEditGroupCounter['true']}}</span> Folders marked as having Group Photo wizard step, <span data-count="is-edit-group-inactive">{{$isEditGroupCounter['false']}}</span> Folders marked as not having Group Photo wizard step.
-                    </li>
-                </ul>
-
-                <p class="mb-0">
-                    Has Group Names
-                </p>
-                <ul class="list-disc pl-5">
-                    <li>
-                        If a Traditional Group Photo is uploaded, selecting this option will allow Photo
-                        Coordinators and Teachers to view/edit the Group Names.
-                    </li>
-                    <li class="" data-count="is-subject-list-allowed">
-                       <span data-count="is-subject-list-allowed-active">{{$isSubjectListAllowedCounter['true']}}</span> Folders marked as having Group Names, <span data-count="is-subject-list-allowed-inactive">{{$isSubjectListAllowedCounter['false']}}</span> Folders marked as not having Group Names.
-                    </li>
-                </ul>
-
-                <?php
-                    // $uploadMaxFilesize = ini_get('upload_max_filesize');
-                ?>
-                <p class="mb-0">
-                    Show Group Image
-                </p>
-                <ul class="list-disc pl-5">
-                    <li>
-                        Upload a Traditional Group Photo for each Folder as required.
-                    </li>
-                    <li>
-                        There is a 
-                        {{-- {{$uploadMaxFilesize}}  --}}
-                        15MB
-                        size limit per photo.
-                    </li>
-                    <li>
-                        Click thumbnails to view a larger image.
-                    </li>
-                </ul>
-
-                <p class="mb-0">
-                    Has Principal/Deputy/Teacher
-                </p>
-                <ul class="list-disc pl-5">
-                    <li>
-                        Selecting this option will show/hide the Principal/Deputy/Teacher fields.
-                    </li>
-                    <li>
-                       <span data-count="is-edit-principal-active">{{$isEditPrincipalCounter['true']}}</span> Folders marked as having Principal field editable, <span data-count="is-edit-principal-inactive">{{$isEditPrincipalCounter['false']}}</span> Folders marked as Principal field not editable.
-                    </li>
-                    <li>
-                       <span data-count="is-edit-deputy-active">{{$isEditDeputyCounter['true']}}</span> Folders marked as having Deputy field editable, <span data-count="is-edit-deputy-inactive">{{$isEditDeputyCounter['false']}}</span> Folders marked as Deputy field not editable.
-                    </li>
-                    <li>
-                       <span data-count="is-edit-teacher-active">{{$isEditTeacherCounter['true']}}</span> Folders marked as having Teacher field editable, <span data-count="is-edit-teacher-inactive">{{$isEditTeacherCounter['false']}}</span> Folders marked Teacher field not editable.
-                    </li>
-                </ul>
-
-                <p class="mb-0">
-                    Show Salutation in Groups
-                </p>
-                <ul class="list-disc pl-5">
-                    <li>
-                        The Salutation is being pulled from the TNJ portrait section.
-                    </li>
-                    <li>
-                        Selecting this option will show/hide the Salutation in Group Photo wizard step.
-                    </li>
-                    <li class="" data-count="is-edit-job-show-salutation-group">
-                       <span data-count="is-edit-job-show-salutation-group-active">{{$isEditJobShowSalutationGroupCounter['true']}}</span> Folders marked as having Salutation in Group Photo wizard step, <span data-count="is-edit-job-show-salutation-group-inactive">{{$isEditJobShowSalutationGroupCounter['false']}}</span> Folders marked as not having Salutation in Group Photo wizard step.
-                    </li>
-                </ul>
-
-                <p class="mb-0">
-                    Show Prefix & Suffix in Groups
-                </p>
-                <ul class="list-disc pl-5">
-                    <li>
-                        The Prefix and Suffix are being pulled from the TNJ group names.
-                    </li>
-                    <li>
-                        Selecting this option will show/hide the Prefix & Suffix in Group Photo wizard step.
-                    </li>
-                    <li class="" data-count="is-edit-job-prefix-suffix-group">
-                       <span data-count="is-edit-job-prefix-suffix-group-active">{{$isEditJobPrefixSuffixGroupCounter['true']}}</span> Folders marked as having Prefix & Suffix in Group Photo wizard step, <span data-count="is-edit-job-prefix-suffix-group-inactive">{{$isEditJobPrefixSuffixGroupCounter['false']}}</span> Folders marked as not having Prefix & Suffix in Group Photo wizard step.
-                    </li>
-                </ul>
-
+                <div class="row">
+                    <div class="col-12 m-auto">
+                        <div id="info-note-banner" class="info-note-banner mb-4 p-4" role="status" aria-live="polite">
+                            <div class="jobs-archive-left">
+                                <div class="min-w-0">
+                                    <div class="info-note-columns">
+                                        <p class="mb-0 font-weight-bold">Visible for Proofing</p>
+                                        <ul class="list-disc pl-5 mb-3">
+                                            <li>Selecting this option will show/hide the Folder from Photo Coordinators and Teachers.</li>
+                                            <li data-count="is-visible-for-proofing"><span data-count="is-visible-for-proofing-active">{{$isVisibleForProofingCounter['true']}}</span> Folders marked as visible for proofing, <span data-count="is-visible-for-proofing-inactive">{{$isVisibleForProofingCounter['false']}}</span> Folders marked as invisible.</li>
+                                        </ul>
+                                        <p class="mb-0 font-weight-bold">Show Portraits Step</p>
+                                        <ul class="list-disc pl-5 mb-3">
+                                            <li>Selecting this option will show/hide the Portrait Photos wizard step.</li>
+                                            <li data-count="is-edit-portraits"><span data-count="is-edit-portraits-active">{{$isEditPortraitsCounter['true']}}</span> Folders marked as having Portrait Photos wizard step, <span data-count="is-edit-portraits-inactive">{{$isEditPortraitsCounter['false']}}</span> Folders marked as not having Portrait Photos wizard step.</li>
+                                        </ul>
+                                        <p class="mb-0 font-weight-bold">Has Job Title</p>
+                                        <ul class="list-disc pl-5 mb-3">
+                                            <li>The Job Title is being pulled from the TNJ portrait section.</li>
+                                            <li>Selecting this option will show/hide the Job Title fields.</li>
+                                            <li><span data-count="is-edit-job-title-active">{{$isEditJobTitleCounter['true']}}</span> Folders marked as having Job Title field editable, <span data-count="is-edit-job-title-inactive">{{$isEditJobTitleCounter['false']}}</span> Folders marked Job Title field not editable.</li>
+                                        </ul>
+                                        <p class="mb-0 font-weight-bold">Show Salutation in Portraits</p>
+                                        <ul class="list-disc pl-5 mb-3">
+                                            <li>The Salutation is being pulled from the TNJ portrait section.</li>
+                                            <li>Selecting this option will show/hide the Salutation in Portrait Photos wizard step.</li>
+                                            <li data-count="is-edit-job-show-salutation-portrait"><span data-count="is-edit-job-show-salutation-portrait-active">{{$isEditJobShowSalutationPortraitCounter['true']}}</span> Folders marked as having Salutation in Portrait Photos wizard step, <span data-count="is-edit-job-show-salutation-portrait-inactive">{{$isEditJobShowSalutationPortraitCounter['false']}}</span> Folders marked as not having Salutation in Portrait Photos wizard step.</li>
+                                        </ul>
+                                        <p class="mb-0 font-weight-bold">Show Prefix & Suffix in Portraits</p>
+                                        <ul class="list-disc pl-5 mb-3">
+                                            <li>The Prefix and Suffix are being pulled from the TNJ group names.</li>
+                                            <li>Selecting this option will show/hide the Prefix & Suffix in Portrait Photos wizard step.</li>
+                                            <li data-count="is-edit-job-prefix-suffix-portrait"><span data-count="is-edit-job-prefix-suffix-portrait-active">{{$isEditJobPrefixSuffixPortraitCounter['true']}}</span> Folders marked as having Prefix & Suffix in Portrait Photos wizard step, <span data-count="is-edit-job-prefix-suffix-portrait-inactive">{{$isEditJobPrefixSuffixPortraitCounter['false']}}</span> Folders marked as not having Prefix & Suffix in Portrait Photos wizard step.</li>
+                                        </ul>
+                                        <p class="mb-0 font-weight-bold">Show Group Step</p>
+                                        <ul class="list-disc pl-5 mb-3">
+                                            <li>Selecting this option will show/hide the Group Photo wizard step.</li>
+                                            <li data-count="is-edit-group"><span data-count="is-edit-group-active">{{$isEditGroupCounter['true']}}</span> Folders marked as having Group Photo wizard step, <span data-count="is-edit-group-inactive">{{$isEditGroupCounter['false']}}</span> Folders marked as not having Group Photo wizard step.</li>
+                                        </ul>
+                                        <p class="mb-0 font-weight-bold">Has Group Names</p>
+                                        <ul class="list-disc pl-5 mb-3">
+                                            <li>If a Traditional Group Photo is uploaded, selecting this option will allow Photo Coordinators and Teachers to view/edit the Group Names.</li>
+                                            <li data-count="is-subject-list-allowed"><span data-count="is-subject-list-allowed-active">{{$isSubjectListAllowedCounter['true']}}</span> Folders marked as having Group Names, <span data-count="is-subject-list-allowed-inactive">{{$isSubjectListAllowedCounter['false']}}</span> Folders marked as not having Group Names.</li>
+                                        </ul>
+                                        <p class="mb-0 font-weight-bold">Show Group Image</p>
+                                        <ul class="list-disc pl-5 mb-3">
+                                            <li>Upload a Traditional Group Photo for each Folder as required.</li>
+                                            <li>There is a 15MB size limit per photo.</li>
+                                            <li>Click thumbnails to view a larger image.</li>
+                                        </ul>
+                                        <p class="mb-0 font-weight-bold">Has Principal/Deputy/Teacher</p>
+                                        <ul class="list-disc pl-5 mb-3">
+                                            <li>Selecting this option will show/hide the Principal/Deputy/Teacher fields.</li>
+                                            <li><span data-count="is-edit-principal-active">{{$isEditPrincipalCounter['true']}}</span> Folders marked as having Principal field editable, <span data-count="is-edit-principal-inactive">{{$isEditPrincipalCounter['false']}}</span> Folders marked as Principal field not editable.</li>
+                                            <li><span data-count="is-edit-deputy-active">{{$isEditDeputyCounter['true']}}</span> Folders marked as having Deputy field editable, <span data-count="is-edit-deputy-inactive">{{$isEditDeputyCounter['false']}}</span> Folders marked as Deputy field not editable.</li>
+                                            <li><span data-count="is-edit-teacher-active">{{$isEditTeacherCounter['true']}}</span> Folders marked as having Teacher field editable, <span data-count="is-edit-teacher-inactive">{{$isEditTeacherCounter['false']}}</span> Folders marked Teacher field not editable.</li>
+                                        </ul>
+                                        <p class="mb-0 font-weight-bold">Show Salutation in Groups</p>
+                                        <ul class="list-disc pl-5 mb-3">
+                                            <li>The Salutation is being pulled from the TNJ portrait section.</li>
+                                            <li>Selecting this option will show/hide the Salutation in Group Photo wizard step.</li>
+                                            <li data-count="is-edit-job-show-salutation-group"><span data-count="is-edit-job-show-salutation-group-active">{{$isEditJobShowSalutationGroupCounter['true']}}</span> Folders marked as having Salutation in Group Photo wizard step, <span data-count="is-edit-job-show-salutation-group-inactive">{{$isEditJobShowSalutationGroupCounter['false']}}</span> Folders marked as not having Salutation in Group Photo wizard step.</li>
+                                        </ul>
+                                        <p class="mb-0 font-weight-bold">Show Prefix & Suffix in Groups</p>
+                                        <ul class="list-disc pl-5 mb-3">
+                                            <li>The Prefix and Suffix are being pulled from the TNJ group names.</li>
+                                            <li>Selecting this option will show/hide the Prefix & Suffix in Group Photo wizard step.</li>
+                                            <li data-count="is-edit-job-prefix-suffix-group"><span data-count="is-edit-job-prefix-suffix-group-active">{{$isEditJobPrefixSuffixGroupCounter['true']}}</span> Folders marked as having Prefix & Suffix in Group Photo wizard step, <span data-count="is-edit-job-prefix-suffix-group-inactive">{{$isEditJobPrefixSuffixGroupCounter['false']}}</span> Folders marked as not having Prefix & Suffix in Group Photo wizard step.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <div class="row ">
                     <div class="col-md-12">
                         <div id="ajax-response-readable" class="alert" role="alert" style="display: none;"></div>
@@ -185,15 +88,15 @@
                 </div>
                 <div class="row">
                     <div class="col-12 table-fixed-header">
-                        <table class="table table-responsive-sm table-sm table-bordered fixed-table" style="table-layout: fixed; width: auto; min-width: 100%;">
+                        <table class="table proofing-table fixed-table" >
                             <thead>
-                                <tr class="bg-light text-center font-weight-bold text-uppercase" style="font-size: 0.85rem; letter-spacing: 0.05em;">
-                                    <th rowspan="2" class="align-middle border-bottom" style="width: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Folder</th>
-                                    <th colspan="5" class="border-bottom-0" style="border-right: 1px solid #dee2e6; border-left: 1px solid #dee2e6;">Portrait</th>
-                                    <th colspan="9" class="border-bottom-0" style="border-right: 1px solid #dee2e6; border-left: 1px solid #dee2e6;">Group</th>
+                                <tr class="text-center">
+                                    <th rowspan="2" class="align-middle col-divider-right">Folder</th>
+                                    <th colspan="5" class="col-group-head">Portrait</th>
+                                    <th colspan="9" class="col-group-head col-divider-left">Group</th>
                                 </tr>
-                                <tr class="bg-light">
-                                    <th class="text-center" style="width: 120px;">
+                                <tr>
+                                    <th class="text-center">
                                         Visible for Proofing
                                         <br>
                                         <p class="mb-0 d-repeating-header-none">
@@ -204,7 +107,7 @@
                                                 id="set-is-visible-for-proofing-none">None</span>
                                         </p>
                                     </th>
-                                    <th class="text-center" style="width: 120px;">
+                                    <th class="text-center">
                                         Show Portraits Step
                                         <br>
                                         <p class="mb-0 d-repeating-header-none">
@@ -215,7 +118,7 @@
                                                 id="set-is-edit-portraits-none">None</span>
                                         </p>
                                     </th>
-                                    <th class="text-center" style="width: 120px;">
+                                    <th class="text-center">
                                         Has Job Title
                                         <br>
                                         <p class="mb-0 d-repeating-header-none">
@@ -226,7 +129,7 @@
                                                 id="set-is-edit-job-title-none">None</span>
                                         </p>
                                     </th>
-                                    <!-- <th class="text-center" style="width: 120px;">
+                                    <!-- <th class="text-center">
                                         Has Salutation
                                         <br>
                                         <p class="mb-0 d-repeating-header-none">
@@ -237,7 +140,7 @@
                                                 id="set-is-edit-salutation-none">None</span>
                                         </p>
                                     </th> -->
-                                    <th class="text-center" style="width: 120px;">
+                                    <th class="text-center">
                                         Show Salutation from TNJ portrait
                                         <br>
                                         <p class="mb-0 d-repeating-header-none">
@@ -248,7 +151,7 @@
                                                 id="set-is-edit-job-show-salutation-portrait-none">None</span>
                                         </p>
                                     </th>
-                                    <th class="text-center" style="width: 120px;">
+                                    <th class="text-center">
                                         Show Prefix & Suffix from TNJ group names
                                         <br>
                                         <p class="mb-0 d-repeating-header-none">
@@ -259,7 +162,7 @@
                                                 id="set-is-edit-job-prefix-suffix-portrait-none">None</span>
                                         </p>
                                     </th>
-                                    <th class="text-center" style="width: 120px;">
+                                    <th class="text-center col-divider-left">
                                         Show Group Step
                                         <br>
                                         <p class="mb-0 d-repeating-header-none">
@@ -270,7 +173,7 @@
                                                 id="set-is-edit-group-none">None</span>
                                         </p>
                                     </th>
-                                    <th class="text-center" style="width: 120px;">
+                                    <th class="text-center">
                                         Has Group Names
                                         <br>
                                         <p class="mb-0 d-repeating-header-none">
@@ -281,10 +184,10 @@
                                                 id="is-subject-list-allowed-none">None</span>
                                         </p>
                                     </th>
-                                    <th class="text-center group-image-col" style="width: 120px;">
+                                    <th class="text-center group-image-col">
                                         Show Group Image
                                     </th>
-                                    <th class="text-center" style="width: 120px;">
+                                    <th class="text-center">
                                         Has Principal
                                         <br>
                                         <p class="mb-0 d-repeating-header-none">
@@ -295,7 +198,7 @@
                                                 id="set-is-edit-principal-none">None</span>
                                         </p>
                                     </th>
-                                    <th class="text-center" style="width: 120px;">
+                                    <th class="text-center">
                                         Has Deputy
                                         <br>
                                         <p class="mb-0 d-repeating-header-none">
@@ -306,7 +209,7 @@
                                                 id="set-is-edit-deputy-none">None</span>
                                         </p>
                                     </th>
-                                    <th class="text-center" style="width: 120px;">
+                                    <th class="text-center">
                                         Has Teacher
                                         <br>
                                         <p class="mb-0 d-repeating-header-none">
@@ -317,7 +220,7 @@
                                                 id="set-is-edit-teacher-none">None</span>
                                         </p>
                                     </th>
-                                    <th class="text-center" style="width: 120px;">
+                                    <th class="text-center">
                                         Show Salutation from TNJ portrait
                                         <br>
                                         <p class="mb-0 d-repeating-header-none">
@@ -328,7 +231,7 @@
                                                 id="set-is-edit-job-show-salutation-group-none">None</span>
                                         </p>
                                     </th>
-                                    <th class="text-center" style="width: 120px;">
+                                    <th class="text-center">
                                         Show Prefix & Suffix from TNJ group names
                                         <br>
                                         <p class="mb-0 d-repeating-header-none">
@@ -353,7 +256,7 @@
                                         $fkHash = Crypt::encryptString($folder->ts_folderkey);
                                     @endphp
                                     <tr>
-                                        <td style="width: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                        <td style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
                                             <div class="mt-1 ml-1">
                                                 <?= $folder->ts_foldername ?>
                                             </div>

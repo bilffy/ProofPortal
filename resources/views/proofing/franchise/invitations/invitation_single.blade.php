@@ -36,17 +36,14 @@
                     If you have not found the user, <strong><a href="#" id="createUserLink" class="text-primary">Add the user</a></strong>
                 </div>
             </div>
-            <div class="col-12 mb-3">
-                <a href="{{ $urlDone }}" class="{{ $btnAttrCancel }}">Back</a>
-            </div>
         </div>
 
         <div class="row">
-            <div class="col-md-12 col-xl-8 m-xl-auto">
+            <div class="col-md-12 col-xl-8">
                 <div class="users">
-                    <div class="card">
+                    <div class="card proofing-box">
                         <div class="card-header">
-                            <legend>{{ __('Assign :title to :school', ['title' => $title, 'school' => $selectedJob->ts_jobname]) }}</legend>
+                            {{ __('Assign :title to :school', ['title' => $title, 'school' => $selectedJob->ts_jobname]) }}
                         </div>
 
                         <form action="{{ route('invitations.inviteSend') }}" method="POST">
@@ -195,8 +192,9 @@
                                 </fieldset>
                             </div>
 
-                            <div class="card-footer">
-                                <button type="submit" id="submitButton" class="btn btn-primary" disabled>
+                            <div class="card-footer proofing-card-footer">
+                        <a href="{{ $urlDone }}" class="btn-cancel-outline">Cancel</a>
+                                <button type="submit" id="submitButton" class="btn btn-primary btn-rounded" disabled>
                                     {{ __('Assign to :school', ['school' => $selectedJob->ts_jobname]) }}
                                 </button>
                             </div>

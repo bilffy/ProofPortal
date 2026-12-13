@@ -3,6 +3,14 @@
 
 @section('css')
     <style>
+        /* Filter row inputs, in line with the shared proofing-table look */
+        .proofing-table thead tr:nth-child(2) th { border-bottom: 1px solid #E6E7E8; font-weight: 400; }
+        .proofing-table .form-filter {
+            background: #e6e7e8; border: 0; border-radius: 0.5rem; box-shadow: none;
+            height: 38px; font-size: 0.875rem;
+        }
+        .proofing-table thead th a { color: inherit; text-decoration: none; }
+        .proofing-table thead th a.btn { color: #fff; }
         .bootstrap {
             /* Reset Tailwind overrides on Bootstrap classes */
             .pagination {
@@ -33,18 +41,18 @@
     <div class="row">
         <div class="col-lg-12">
             <div class="reports index">
-                <div class="card">
+                <div class="card proofing-box">
                     <div class="card-header">
-                        <i class="fa fa-align-justify"></i> {{ __('Proofing Reports') }}
+                        {{ __('Proofing Reports') }}
                     </div>
                     <div class="card-body">
-                        <table class="table table-bordered table-striped table-sm">
+                        <table class="proofing-table">
                             <thead>
                                 <!-- Table Headings-->
                                 <tr>
                                     <th class="idx-id" scope="col">
                                         @if ($sort == 'id')
-                                            <i class="fa fa-sort-{{ $direction == 'asc' ? 'up' : 'down' }}"></i>
+                                            <i class="fa fa-arrow-{{ $direction == 'asc' ? 'up' : 'down' }} fa-sm proofing-sort-icon"></i>
                                         @endif
                                         <a href="{{ request()->fullUrlWithQuery(['sort' => 'id', 'direction' => ($sort == 'id' && $direction == 'asc') ? 'desc' : 'asc']) }}">
                                             ID
@@ -52,7 +60,7 @@
                                     </th>
                                     <th class="idx-name" scope="col">
                                         @if ($sort == 'name')
-                                            <i class="fa fa-sort-{{ $direction == 'asc' ? 'up' : 'down' }}"></i>
+                                            <i class="fa fa-arrow-{{ $direction == 'asc' ? 'up' : 'down' }} fa-sm proofing-sort-icon"></i>
                                         @endif
                                         <a href="{{ request()->fullUrlWithQuery(['sort' => 'name', 'direction' => ($sort == 'name' && $direction == 'asc') ? 'desc' : 'asc']) }}">
                                             Name
@@ -60,7 +68,7 @@
                                     </th>
                                     <th class="idx-description" scope="col">
                                         @if ($sort == 'description')
-                                            <i class="fa fa-sort-{{ $direction == 'asc' ? 'up' : 'down' }}"></i>
+                                            <i class="fa fa-arrow-{{ $direction == 'asc' ? 'up' : 'down' }} fa-sm proofing-sort-icon"></i>
                                         @endif
                                         <a href="{{ request()->fullUrlWithQuery(['sort' => 'description', 'direction' => ($sort == 'description' && $direction == 'asc') ? 'desc' : 'asc']) }}">
                                             Description
@@ -107,16 +115,7 @@
                         </table>
                     
                         <div class="paginator mt-3">
-                            {{ $reports->links('proofing.layouts.pagination-custom') }} 
-                        
-                            <p class="mt-2 text-muted">
-                                {{ __('Page :page of :pages, showing :current record(s) out of :count total', [
-                                    'page' => $reports->currentPage(),
-                                    'pages' => $reports->lastPage(),
-                                    'current' => $reports->count(),
-                                    'count' => $reports->total(),
-                                ]) }}
-                            </p>
+                            {{ $reports->links('proofing.layouts.pagination-pager') }}
                         </div>
                     </div>
                 </div>

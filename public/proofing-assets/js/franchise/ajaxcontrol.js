@@ -39,6 +39,36 @@ $(document).ready(function () {
     //     });
     // });
 
+    // Row action dropdown (three dots). Menu is fixed-positioned so table overflow can't clip it.
+    function closeRowActions() {
+        $('.row-actions-menu.open').removeClass('open');
+        $('.row-actions-toggle[aria-expanded="true"]').attr('aria-expanded', 'false');
+    }
+
+    $(document).on('click', '.row-actions-toggle', function (event) {
+        event.stopPropagation();
+        const $btn = $(this);
+        const $menu = $btn.siblings('.row-actions-menu');
+        const wasOpen = $menu.hasClass('open');
+        closeRowActions();
+        if (wasOpen) return;
+
+        const rect = this.getBoundingClientRect();
+        $menu.addClass('open');
+        const menuW = $menu.outerWidth();
+        const menuH = $menu.outerHeight();
+        let top = rect.bottom + 4;
+        if (top + menuH > window.innerHeight) top = Math.max(8, rect.top - menuH - 4);
+        let left = Math.max(8, rect.right - menuW);
+        $menu.css({ top: top + 'px', left: left + 'px' });
+        $btn.attr('aria-expanded', 'true');
+    });
+
+    $(document).on('click', '.row-actions-menu a', closeRowActions);
+    $(document).on('click', closeRowActions);
+    $(window).on('scroll resize', closeRowActions);
+    document.addEventListener('scroll', closeRowActions, true);
+
     $(document).on('click', '#open-job-link', function (event) {
         event.preventDefault(); // Prevent the default link behavior
 
@@ -114,6 +144,14 @@ $(document).ready(function () {
         }
     });
 
+    // Sort arrow beside the active column header of any .proofing-table (up = asc, down = desc)
+    $(document).on('init.dt draw.dt order.dt', '.proofing-table', function () {
+        var $ths = $(this).find('thead th');
+        $ths.find('.proofing-sort-icon').remove();
+        $ths.filter('.sorting_asc').prepend('<i class="fa fa-arrow-up fa-sm proofing-sort-icon"></i>');
+        $ths.filter('.sorting_desc').prepend('<i class="fa fa-arrow-down fa-sm proofing-sort-icon"></i>');
+    });
+
     var searchDataTable;
     if ($('#searchData').length) {
         searchDataTable = $('#searchData').DataTable({
@@ -126,6 +164,10 @@ $(document).ready(function () {
             ],
             "language": {
                 "lengthMenu": "Display _MENU_",
+                "paginate": {
+                    "previous": '<i class="fa fa-angle-left px-2"></i> Prev',
+                    "next": 'Next <i class="fa fa-angle-right px-2"></i>'
+                },
                 "emptyTable": "No Jobs Found"
             },
             "lengthChange": true,
@@ -156,6 +198,10 @@ $(document).ready(function () {
             ],
             "language": {
                 "lengthMenu": "Display _MENU_",
+                "paginate": {
+                    "previous": '<i class="fa fa-angle-left px-2"></i> Prev',
+                    "next": 'Next <i class="fa fa-angle-right px-2"></i>'
+                },
                 "emptyTable": "No Jobs Found"
             },
             "lengthChange": true,
@@ -172,6 +218,11 @@ $(document).ready(function () {
     // Update search on input change
     $('#schools-table_filter').on('keyup', function () {
         if (schoolsTable) schoolsTable.search(this.value).draw();
+    });
+
+    // Clear button for .proofing-search boxes
+    $(document).on('click', '.proofing-search-clear', function () {
+        $(this).siblings('input').val('').trigger('keyup').trigger('focus');
     });
 
     // Hide and Show Archived Jobs
@@ -207,9 +258,16 @@ $(document).ready(function () {
 
                         // Action for Active/None jobs
                         actionHtml = `
-                            <a href="#" id="open-job-link" data-job="${job.jobKeyHash}">Open Job</a> |
-                            <a href="${job.config_url}">Configure</a> |
-                            <a href="#" class="archive-job" data-job="${job.hash}" data-name="${job.ts_jobname}">Archive</a>
+                            <div class="row-actions">
+                                <button type="button" class="row-actions-toggle" aria-label="Actions" aria-haspopup="true" aria-expanded="false">
+                                    <i class="fa fa-ellipsis px-2"></i>
+                                </button>
+                                <div class="row-actions-menu">
+                                    <a href="#" id="open-job-link" data-job="${job.jobKeyHash}">Open Job</a>
+                                    <a href="${job.config_url}">Configure</a>
+                                    <a href="#" class="archive-job" data-job="${job.hash}" data-name="${job.ts_jobname}">Archive</a>
+                                </div>
+                            </div>
                         `;
                     } else {
                         // Action for Archived jobs

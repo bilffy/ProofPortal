@@ -1,0 +1,250 @@
+/* Shared table design (matches livewire/school-list.blade.php).
+   Usage: add class="proofing-table" to a <table>. */
+.proofing-table {
+    width: 100% !important;
+    font-size: 0.875rem;
+    text-align: left;
+    border: 0;
+    border-collapse: collapse;
+    background: transparent;
+}
+.proofing-table thead th {
+    border: 0;
+    border-bottom: 2px solid #d4d4d4;
+    padding: 0.75rem 1rem;
+    font-weight: 700;
+    vertical-align: middle;
+    background: transparent;
+}
+.proofing-table tbody tr {
+    height: 60px;
+    background: transparent;
+}
+.proofing-table tbody td {
+    border: 0;
+    border-bottom: 1px solid #E6E7E8;
+    padding: 1rem;
+    vertical-align: middle;
+    background: transparent;
+}
+.proofing-table tbody tr.bg-success-light td {
+    background: #d4edda;
+}
+
+/* Card wrapper and search input around a .proofing-table */
+.card:has(.proofing-table) {
+    border: 0;
+    box-shadow: none;
+}
+.card:has(.proofing-table) .card-header {
+    background: transparent;
+    border-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
+}
+.card:has(.proofing-table) .card-body {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+
+/* Page length dropdown is not shown */
+.dataTables_wrapper .dataTables_length {
+    display: none;
+}
+
+/* Info text + pagination (matches vendor/livewire/pagination) */
+.dataTables_wrapper .dataTables_info {
+    font-size: 0.875rem;
+    color: #6b7280;
+    padding-top: 1.25rem;
+}
+.dataTables_wrapper .dataTables_paginate {
+    padding-top: 1rem;
+}
+.dataTables_wrapper .dataTables_paginate .pagination {
+    justify-content: center;
+    margin: 0;
+    font-size: 0.875rem;
+}
+.dataTables_wrapper .dataTables_paginate .page-item .page-link {
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    color: #374151;
+    padding: 0.5rem 1rem;
+    line-height: 1.25rem;
+    box-shadow: none;
+}
+.dataTables_wrapper .dataTables_paginate .page-item .page-link:hover {
+    background: #fff;
+    color: #6b7280;
+}
+.dataTables_wrapper .dataTables_paginate .page-item.active .page-link {
+    background: #e9e6e3;
+    color: #2563eb;
+}
+.dataTables_wrapper .dataTables_paginate .page-item.disabled .page-link {
+    background: #fff;
+    color: #6b7280;
+    cursor: default;
+}
+.dataTables_wrapper .dataTables_paginate .page-item:first-child .page-link {
+    border-radius: 0.375rem 0 0 0.375rem;
+}
+.dataTables_wrapper .dataTables_paginate .page-item:last-child .page-link {
+    border-radius: 0 0.375rem 0.375rem 0;
+}
+
+/* Search box (x-proofing.table-search) */
+.proofing-search {
+    position: relative;
+    max-width: 28rem;
+}
+.proofing-search .proofing-search-input {
+    display: block;
+    width: 100%;
+    height: 38px;
+    padding: 0.5rem 2.25rem 0.5rem 2.5rem;
+    font-size: 0.875rem;
+    font-weight: 400; /* don't inherit bold from .card-header */
+    line-height: 1.25rem;
+    color: #111827;
+    background: #e6e7e8;
+    border: 0;
+    border-radius: 0.5rem;
+    box-shadow: none;
+    outline: none;
+}
+.proofing-search .proofing-search-input::placeholder {
+    color: #6b7280;
+}
+.proofing-search .proofing-search-icon {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0.75rem;
+    display: flex;
+    align-items: center;
+    /* Match the icon in livewire/users-list.blade.php, which inherits 16px / black from the Tailwind layout */
+    font-size: 14px;
+    color: #000;
+    pointer-events: none;
+}
+.proofing-search .proofing-search-clear {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0.75rem;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: #6b7280;
+    cursor: pointer;
+}
+.proofing-search .proofing-search-clear:hover {
+    color: #111827;
+}
+
+/* Centre the info text and pagination under the table */
+.dataTables_wrapper .row:has(.dataTables_paginate) > div {
+    flex: 0 0 100%;
+    max-width: 100%;
+    text-align: center;
+}
+.dataTables_wrapper .dataTables_info {
+    padding-top: 1rem;
+}
+
+/* Title/summary on the left, search on the right */
+.proofing-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.proofing-table-header .proofing-search {
+    width: 24rem;
+    max-width: 100%;
+}
+
+/* "Showing x to y of z entries" is not shown */
+.dataTables_wrapper .dataTables_info {
+    display: none;
+}
+
+/* Sort indicator (same as /proofing/franchise/emails): DataTables' own arrows are hidden;
+   ajaxcontrol.js prepends an FA arrow icon to the sorted column. */
+.proofing-table thead th.sorting,
+.proofing-table thead th.sorting_asc,
+.proofing-table thead th.sorting_desc {
+    cursor: pointer;
+    user-select: none;
+}
+.proofing-table thead th::before,
+.proofing-table thead th::after {
+    display: none !important;
+}
+.proofing-table thead th .proofing-sort-icon {
+    margin-right: 0.5rem;
+}
+
+/* Pagination typography as in vendor/livewire/pagination */
+.dataTables_wrapper .dataTables_paginate .page-item .page-link {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    color: #374151;
+}
+.dataTables_wrapper .dataTables_paginate .page-item:first-child .page-link,
+.dataTables_wrapper .dataTables_paginate .page-item:last-child .page-link {
+    color: #6b7280;
+    padding: 0.5rem;
+}
+.dataTables_wrapper .dataTables_paginate .page-item.active .page-link {
+    padding: 0.5rem 0.75rem;
+    height: 2.25rem;
+    color: #2563eb;
+    background: #e9e6e3;
+}
+
+/* Row actions dropdown (matches livewire/users-list three-dots menu) */
+.row-actions { display: inline-block; }
+.row-actions-toggle {
+    background: none;
+    border: 0;
+    padding: 0.75rem 0.5rem;
+    color: #525252;
+    line-height: 1.25rem;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+}
+.row-actions-toggle:hover,
+.row-actions-toggle:focus { background: #f0eeec; outline: none; }
+.row-actions-menu {
+    display: none;
+    position: fixed;
+    z-index: 1080;
+    width: 11rem;
+    padding: 0.5rem 0;
+    background: #fff;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px 0 rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1);
+    font-size: 0.875rem;
+    text-align: left;
+}
+.row-actions-menu.open { display: block; }
+.row-actions-menu a {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 1rem;
+    line-height: 1.25rem;
+    color: #374151;
+    text-decoration: none;
+    transition: all 0.15s ease-in-out;
+}
+.row-actions-menu a:hover,
+.row-actions-menu a:focus { background: #005890; color: #fff; outline: none; }

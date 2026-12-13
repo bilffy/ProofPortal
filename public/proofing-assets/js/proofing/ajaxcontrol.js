@@ -1580,13 +1580,24 @@ $(document).ready(function () {
                 }
             });
         }
+
+        // Select2 for the class/group dropdown (rendered from a <template>, so init after append)
+        if ($.fn.select2) {
+            inputFieldsContainer.find('.homedfolders').each(function () {
+                var $folderSelect = $(this);
+                $folderSelect.select2({
+                    width: '100%',
+                    dropdownParent: $folderSelect.closest('.modal')
+                });
+            });
+        }
     });
 
     //subject submit
     $('.subject_submit').click(function () {
         suppressChangeEvent = true;
-        $('#subjects_questions option[value=""]').removeAttr('selected');
         var skHash = $(this).attr('id').replace('_issue_submit', '');
+        $('#' + skHash + '_form .is_subject_select option[value=""]').removeAttr('selected');
         var data = $('#' + skHash + "_form").serialize();
 
         // Remove the prefix from the serialized data
@@ -1729,7 +1740,7 @@ $(document).ready(function () {
                     fetchAndUpdateSubjectNames(); //typeahead
                     // createJsonData();
 
-                    $('#subjects_questions option[value=""]').attr('selected', 'selected');
+                    $('#' + skHash + '_form .is_subject_select option[value=""]').attr('selected', 'selected');
 
                     if (responseData.status) {
                         //show the history button

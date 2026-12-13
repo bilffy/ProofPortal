@@ -467,7 +467,7 @@
         margin: 0;
         font-size: 1.05rem;
         font-weight: 700;
-        color: #1A2B4A;
+        color: #000000;
     }
     .order-box-body {
         padding: 1.5rem;

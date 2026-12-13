@@ -22,20 +22,20 @@
                 // Photo-Coordinators are always assigned to every folder, so no Class / Group is asked for
                 $showFolder = $role !== 'photocoordinator';
             @endphp
-            <a href="{{ $urlDone }}" class="{{ $btnAttrCancel }}">Back</a>
         </div>
     </div>
 
     <div class="row">
-        <div class="col-md-12 col-xl-8 m-xl-auto">
+        <div class="col-md-12 col-xl-8">
             <form method="POST" action="{{ route('invitations.inviteSend') }}" id="invite-multi-form">
                 @csrf
-                <div class="card">
+                <div class="card proofing-box">
                     <div class="card-header">
-                        <legend>Assign {{ $title }} to {{ $selectedJob->ts_jobname }}</legend>
+                        Assign {{ $title }} to {{ $selectedJob->ts_jobname }}
                     </div>
 
-                    <div class="mt-4 mr-4 ml-4">
+                    <div class="card-body">
+                    <div>
                         <p class="mb-2">
                             Type directly into the Spreadsheet below or copy-and-paste from an Excel document.<br>
                             @if($showFolder)
@@ -49,10 +49,12 @@
                         <div id="invite-validation" class="alert alert-warning mt-3 d-none" role="alert"></div>
                     </div>
                     
-                    <div class="mt-4 mb-4 ml-4" id="invite-spreadsheet"></div>
+                    <div class="mt-4" id="invite-spreadsheet"></div>
+                    </div>
 
-                    <div class="card-footer">
-                        <button type="submit" class="btn btn-primary" id="submitButton" disabled>
+                    <div class="card-footer proofing-card-footer">
+                        <a href="{{ $urlDone }}" class="btn-cancel-outline">Cancel</a>
+                        <button type="submit" class="btn btn-primary btn-rounded" id="submitButton" disabled>
                             Assign to {{ $selectedJob->ts_jobname }}
                         </button>
 

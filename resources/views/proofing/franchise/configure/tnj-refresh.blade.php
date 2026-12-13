@@ -6,8 +6,19 @@
 </div>
 
 <div class="row">
-    <div class="col-9 m-auto">
-        <p class="lead mb-0"><strong>{{ __('Update Images of People') }}</strong></p>
+    <div class="col-md-12 mb-2">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+            <p class="mb-0" style="font-size:14px;"><strong>{{ __('Update Images of People') }}</strong></p>
+            @php
+                $confirmMsg = __('Are you sure you want to update People Images of :school? This should only be done if you have uploaded new images in the TNJ.', ['school' => $selectedJob->ts_jobname]);
+            @endphp
+            <form class="ml-3 mb-0" action="{{ URL::signedRoute('config-job-action', ['action' => 'update-people-images', 'hash' => $jobKeyHash]) }}" method="POST">
+                @csrf
+                <button type="submit" class="btn btn-primary pl-4 pr-4" onclick="return confirm('{{ $confirmMsg }}')">
+                    {{ __('Update Images of People') }}
+                </button>
+            </form>
+        </div>
         <ul class="list-disc pl-5"
             id="tnj-image-count-list"
             data-url="{{ URL::signedRoute('config-job.imageCount', ['hash' => $jobKeyHash]) }}"
@@ -21,42 +32,26 @@
             <li>{!! __('This will <strong>NOT</strong> refresh Personal details such as First and Last names.') !!}</li>
         </ul>
     </div>
-    <div class="col-3 m-auto">
-        {{-- @if (auth()->user()->hasRole('franchise')) --}}
+</div>
+<div class="row">
+    <div class="col-md-12 mb-2">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+            <p class="mb-0" style="font-size:14px;"><strong>{{ __('Update Person Folder Attachments') }}</strong></p>
             @php
-                $confirmMsg = __('Are you sure you want to update People Images of :school? This should only be done if you have uploaded new images in the TNJ.', ['school' => $selectedJob->ts_jobname]);
+                $confirmMsg = __('Are you sure you want to update how People are linked to Folders for :school? This should only be done if you have moved People between Folders in the TNJ.', ['school' => $selectedJob->ts_jobname]);
             @endphp
-            <form action="{{ URL::signedRoute('config-job-action', ['action' => 'update-people-images', 'hash' => $jobKeyHash]) }}" method="POST">
+            <form class="ml-3 mb-0" action="{{ URL::signedRoute('config-job-action', ['action' => 'update-subject-associations', 'hash' => $jobKeyHash]) }}" method="POST">
                 @csrf
-                <button type="submit" class="btn btn-primary float-right pl-4 pr-4" onclick="return confirm('{{ $confirmMsg }}')">
-                    {{ __('Update Images of People') }}
+                <button type="submit" class="btn btn-primary pl-4 pr-4" onclick="return confirm('{{ $confirmMsg }}')">
+                    {{ __('Update Person Folder Attachments') }}
                 </button>
             </form>
-        {{-- @endif --}}
-    </div>
-</div>
-
-<div class="row">
-    <div class="col-9 m-auto">
-        <p class="lead mb-0"><strong>{{ __('Update Person Folder Attachments') }}</strong></p>
+        </div>
         <ul class="list-disc pl-5">
             <li>{{ __('This will reattach People into their Folders.') }}</li>
             <li>{{ __('Use this when you have moved a Person between Folders in the TNJ.') }}</li>
             <li>{!! __('This will <strong>NOT</strong> refresh Personal details such as First and Last names.') !!}</li>
         </ul>
-    </div>
-    <div class="col-3 m-auto">
-        {{-- @if (auth()->user()->hasRole('franchise')) --}}
-            @php
-                $confirmMsg = __('Are you sure you want to update how People are linked to Folders for :school? This should only be done if you have moved People between Folders in the TNJ.', ['school' => $selectedJob->ts_jobname]);
-            @endphp
-            <form action="{{ URL::signedRoute('config-job-action', ['action' => 'update-subject-associations', 'hash' => $jobKeyHash]) }}" method="POST">
-                @csrf
-                <button type="submit" class="btn btn-primary float-right pl-4 pr-4" onclick="return confirm('{{ $confirmMsg }}')">
-                    {{ __('Update Person Folder Attachments') }}
-                </button>
-            </form>
-        {{-- @endif --}}
     </div>
 </div>
 

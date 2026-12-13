@@ -6,7 +6,7 @@
     <div class="row">
         <div class="col-md-12 col-xl-8 m-xl-auto">
             <div class="reports">
-                <div class="card">
+                <div class="card proofing-box">
                     <div class="card-header">
                         <legend>{{ $reportName }}</legend>
                         <p>{{ $reportDescription }}</p>
@@ -45,8 +45,8 @@
                         @endif
                     </div>
 
-                    <div class="card-footer">
-                        <a href="{{ url()->previous() }}" class="btn btn-secondary float-left">{{ __('Back') }}</a>
+                    <div class="card-footer proofing-card-footer">
+                        <a href="{{ url()->previous() }}" class="btn-cancel-outline">{{ __('Cancel') }}</a>
                         <a href="{{ route('reports') }}" class="btn btn-primary float-right">{{ __('All Reports') }}</a>
                     </div>
                 </div>

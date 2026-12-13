@@ -45,7 +45,7 @@
                         data-job-key="{{ $selectedJob->ts_jobkey }}"
                         data-school-name="{{ strtolower(sprintf('%s (%s)', $selectedJob->ts_jobname, $selectedSeason->code)) }}">
                         <div class="col-xl-12">
-                            <div class="card">
+                            <div class="card proofing-box">
                                 <div class="card-header">
                                     <legend>{{ sprintf('%s (%s)', $selectedJob->ts_jobname, $selectedSeason->code) }}</legend>
                                 </div>

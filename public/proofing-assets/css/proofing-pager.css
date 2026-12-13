@@ -1,0 +1,9 @@
+/* Shared client-side pager (see js/proofing/proofing-pager.js): "< Prev 1 2 3 ... Next >",
+   current page on a #e9e6e3 square with blue text. Matches the /school pagination. */
+.proofing-pager { display: flex; justify-content: center; align-items: center; padding: 1rem 0 0.25rem; }
+.proofing-pager .pg-btn, .proofing-pager .pg-gap { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: 2.25rem; padding: 0 1rem; font-size: 0.875rem; line-height: 1.25rem; color: #374151; background: transparent; border: 0; border-radius: 0; }
+.proofing-pager .pg-btn { cursor: pointer; }
+.proofing-pager .pg-btn:hover:not(:disabled):not(.is-current) { color: #9ca3af; }
+.proofing-pager .pg-nav { color: #6b7280; }
+.proofing-pager .pg-btn:disabled { cursor: default; }
+.proofing-pager .pg-btn.is-current { background: #e9e6e3; color: #2563eb; cursor: default; }

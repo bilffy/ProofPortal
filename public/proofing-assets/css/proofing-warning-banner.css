@@ -1,0 +1,78 @@
+/* Shared warning banner (orange alert box). Used by configure-new and await-approve-changes-franchise. */
+#jobs-needing-archive-banner {
+    background: #fff5f0;
+    border: 1px solid #fbd0b8;
+    border-left: 6px solid #f97316;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.jobs-archive-banner-inner {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    width: 100%;
+}
+.jobs-archive-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.jobs-archive-heading {
+    color: #ea580c;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/*For Notes and Instructions*/
+
+#info-note-banner,
+.info-note-banner {
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-left: 6px solid #eab308;
+    border-radius: 10px;
+    color: #422006;
+}
+
+/* Split the note list into two columns on wider screens */
+.info-note-columns {
+    column-count: 2;
+    column-gap: 2.5rem;
+}
+.info-note-columns > p {
+    break-after: avoid;
+}
+.info-note-columns > ul {
+    break-inside: avoid;
+}
+@media (max-width: 991.98px) {
+    .info-note-columns {
+        column-count: 1;
+    }
+}
+
+.info-note-icon {
+    color: #ca8a04;
+    font-size: 1.05rem;
+}
+
+.info-note-heading {
+    color: #a16207;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+}
+
+/* Replaces inline <span class="alert alert-warning p-1"> so the box wraps cleanly across lines */
+.info-note-callout {
+    background: #fef9c3;
+    border: 1px solid #facc15;
+    border-radius: 6px;
+    color: #713f12;
+    font-weight: 600;
+    padding: 0.5rem 0.75rem;
+}

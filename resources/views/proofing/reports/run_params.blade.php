@@ -13,10 +13,17 @@
     <div class="row">
         <div class="col-md-12 col-xl-8 m-xl-auto">
             <div class="reports">
-                <div class="card">
-                    <div class="card-header">
-                        <legend>{{ $reportName }}</legend>
-                        <p>{{ $reportDescription }}</p>
+                <div class="card proofing-box">
+                    <div class="card-header proofing-table-header">
+                        <div>
+                            <legend>{{ $reportName }}</legend>
+                            <p class="mb-0">{{ $reportDescription }}</p>
+                        </div>
+                        @if (empty($emptyMessage))
+                            <div>
+                                <x-proofing.table-search id="choice-name-filter" placeholder="{{ __('Start typing a :name name to filter by...', ['name' => $currentReportParam['name']]) }}" />
+                            </div>
+                        @endif
                     </div>
                     <div class="card-body">
                         @if (!empty($emptyMessage))
@@ -29,32 +36,7 @@
                             $v = last(explode('.', $currentReportParam['valueField']));
                         @endphp
 
-                        <div class="report-text">
-                            {{ __('Please select a :param', ['param' => $currentReportParam['name']]) }}
-                        </div>
-
-                        <div class="row mb-4">
-                            <div class="col-12">
-                                <div class="mb-0">
-                                    <div class="row">
-                                        <div class="col-md-1 col-sm-12 align-self-center">
-                                            Filter:
-                                        </div>
-                                        <div class="col-md-5 col-sm-12">
-                                            <input class="form-control" id="choice-name-filter" type="text"
-                                                name="choice-name-filter"
-                                                placeholder="{{ __('Start typing a :name name to filter by...', ['name' => $currentReportParam['name']]) }}"
-                                                value="{{ $choiceFilerValue }}">
-                                        </div>
-                                        <div class="col-md-6 col-sm-12 align-self-center" id="choice-name-filter-feedback">
-                                            &nbsp;
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <table class="table table-bordered table-striped table-sm">
+                        <table class="proofing-table">
                             <thead>
                                 <tr>
                                     <th scope="col">
@@ -87,12 +69,13 @@
                                 @endforeach
                             </tbody>
                         </table>
+                        <div class="proofing-pager" id="choice-pager"></div>
                         @endif
                     </div>
 
-                    <div class="card-footer">
-                        <a href="{{ url()->previous() }}" class="btn btn-secondary float-left">{{ __('Back') }}</a>
-                        <a href="{{ route('reports') }}" class="btn btn-primary float-right">{{ __('All Reports') }}</a>
+                    <div class="card-footer proofing-card-footer">
+                        <a href="{{ url()->previous() }}" class="btn-cancel-outline">{{ __('Cancel') }}</a>
+                        <a href="{{ route('reports') }}" class="btn btn-primary btn-rounded">{{ __('All Reports') }}</a>
                     </div>
                 </div>
             </div>
@@ -102,11 +85,18 @@
 @endsection
 
 @section('js')
+    <script src="{{ URL::asset('proofing-assets/js/proofing/proofing-pager.js') }}"></script>
     <script>
         $(document).ready(function () {
+            var pager = $('#choice-pager').length
+                ? proofingPaginate({ rows: '.choice:not(.filtered-out)', pager: '#choice-pager', perPage: 10 })
+                : null;
             filterChoicesTable();
 
             $('#choice-name-filter').keyup(filterChoicesTable);
+            $('.proofing-search-clear').on('click', function () {
+                $('#choice-name-filter').val('').trigger('keyup').trigger('focus');
+            });
 
             function filterChoicesTable() {
                 let filterByTextOriginal = $('#choice-name-filter').val();
@@ -114,7 +104,7 @@
 
                 if (filterByText.length >= 1) {
                     // Hide all choices first
-                    $(".choice").addClass("d-none").removeClass("exact-match");
+                    $(".choice").addClass("filtered-out").removeClass("exact-match");
                     
                     // Find all matching choices
                     let allMatches = $("[data-choice-name*='" + filterByText + "']");
@@ -134,8 +124,8 @@
                     });
                     
                     // Show exact matches first, then partial matches
-                    $(exactMatches).removeClass("d-none");
-                    $(partialMatches).removeClass("d-none");
+                    $(exactMatches).removeClass("filtered-out");
+                    $(partialMatches).removeClass("filtered-out");
                     
                     let foundCount = allMatches.length;
                     let exactCount = exactMatches.length;
@@ -151,14 +141,18 @@
                         );
                     }
                 } else {
-                    $(".choice").removeClass("d-none").removeClass("exact-match");
+                    $(".choice").removeClass("filtered-out").removeClass("exact-match");
                     $("#choice-name-filter-feedback").text("");
                 }
+                if (pager) pager.refresh();
             }
         });
     </script>
     
     <style>
+        .proofing-table .btn-link { padding: 0; }
+        .choice.filtered-out { display: none; }
+        body .card.proofing-box .card-header.proofing-table-header { border-bottom: 0; }
         /* Highlight exact matches */
         tr.exact-match {
             background-color: #e8f4f8 !important;

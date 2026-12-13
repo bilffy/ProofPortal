@@ -549,6 +549,27 @@
 <script src="{{ URL::asset('proofing-assets/js/proofing/ajaxcontrol.js') }}?v={{ filemtime(public_path('proofing-assets/js/proofing/ajaxcontrol.js')) }}"></script>
 <script src="{{ URL::asset('proofing-assets/js/wizard-scripts.js')}}"></script>
 <script src="{{ URL::asset('proofing-assets/plugins/select2/js/select2.min.js')}}"></script>
+<script>
+    // Select2 for the issue dropdown in each subject modal (ids repeat per modal, so init by class).
+    // dropdownParent keeps the list inside the Bootstrap modal so search typing/focus works.
+    // Capture jQuery NOW: select2.min.js was just loaded onto this instance, but the deferred
+    // Vite bundle later overwrites window.$ with a copy that has no select2 plugin.
+    (function (jq) {
+        jq(function () {
+            jq('.is_subject_select').each(function () {
+                var $sel = jq(this);
+                try {
+                    $sel.select2({
+                        width: '100%',
+                        dropdownParent: $sel.closest('.modal').length ? $sel.closest('.modal') : jq(document.body)
+                    });
+                } catch (e) {
+                    console.error('select2 init failed for', this, e);
+                }
+            });
+        });
+    })(window.jQuery);
+</script>
 <script src="{{ URL::asset('proofing-assets/js/views/typeahead.bundle.min.js')}}"></script>
 <script src="{{ URL::asset('proofing-assets/js/views/bootstrap-tagsinput.min.js')}}"></script>
 <script src="{{ URL::asset('proofing-assets/js/drag_drop_jquery-ui.min.js') }}"></script>

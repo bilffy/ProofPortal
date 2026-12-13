@@ -1,0 +1,37 @@
+/* Shared action buttons (match livewire/bulk-invite-users: Cancel + Send Invitations).
+   Usage: <a class="btn-cancel-outline">Cancel</a> and <button class="btn btn-primary btn-rounded">.
+   Wrap them in a footer with class "proofing-card-footer" to right-align with a gap. */
+.btn-cancel-outline,
+.btn-rounded {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all .15s ease;
+    text-decoration: none;
+}
+.btn-cancel-outline {
+    padding: 0.5rem 1rem;
+    background: #fff;
+    color: #1f2937;
+    border: 2px solid #9CA3AF;
+}
+.btn-cancel-outline:hover { background: #9CA3AF; color: #fff; text-decoration: none; }
+.btn-rounded,
+.btn-rounded.btn-primary {
+    padding: 0.625rem 1rem;
+    background: #005890;
+    border: 2px solid #005890;
+    color: #fff;
+}
+.btn-rounded:hover { background: #005890; border-color: #005890; color: #fff; opacity: .9; }
+.btn-rounded:disabled { opacity: .5; cursor: not-allowed; }
+.proofing-card-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+}

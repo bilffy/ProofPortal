@@ -2,7 +2,7 @@
 @section('title', 'View Unapproved Changes')
 
 @section('css')
-
+    <link href="{{ URL::asset('proofing-assets/plugins/select2/css/select2.min.css') }}" rel="stylesheet" />
 @stop
 
 @section('content')
@@ -39,12 +39,33 @@
         </div>
 
         @if (count($schoolNameChange) !== 0)
+            <div id="info-note-banner" class="info-note-banner w-50 mb-4 p-4" role="status" aria-live="polite">
+                <div class="jobs-archive-left">
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <span class="info-note-heading">NOTE</span>
+                        </div>
+                        <p class="mb-2">Most changes are automatically approved, however, the following types of changes need the approval of a Photo Coordinator:</p>
+                        <ul class="list-disc pl-5 mb-3">
+                            <li>Moving a Person between Classes or Groups.</li>
+                            <li>Removal of a photo due to a Person leaving the School.</li>
+                            <li>Removal of a photo for reasons such as infringement or child protection.</li>
+                            <li>Change of photo.</li>
+                            <li>People absent on photo day.</li>
+                            <li>School name in TNJ.</li>
+                        </ul>
+                        <div class="info-note-callout">
+                            These changes will not show in your reports till they are approved. Please contact a Photo Coordinator and have them approve the changes.
+                        </div>
+                    </div>
+                </div>
+            </div>
             @php $jobHash = Crypt::encryptString($selectedJob->ts_jobkey); @endphp
             <div class="row">
                 <div class="col-lg-12">
-                    <div class="card">
+                    <div class="card proofing-box">
                         <div class="card-header">
-                            <i class="fa fa-align-justify"></i> {{ __('Verify School Name') }}
+                            {{ __('Verify School Name') }}
                         </div>
                         <div class="card-body">
                             @if (count($subjectChanges) === 0)
@@ -54,7 +75,7 @@
                                     </div>
                                 </div>
                             @endif
-                            <table class="table table-bordered table-striped table-sm">
+                            <table class="proofing-table">
                                 <thead>
                                     <tr>
                                         <th scope="col">School Name</th>
@@ -94,28 +115,13 @@
         @if (count($subjectChanges) !== 0)
             <div class="row">
                 <div class="col-lg-12">
-                    <div class="card">
+                    <div class="card proofing-box">
                         <div class="card-header">
-                            <i class="fa fa-align-justify"></i> {{ __('Changes to People') }}
+                            {{ __('Changes to People') }}
                         </div>
                         <div class="card-body">
-                            <p class="mb-0">Most changes are automatically approved, however, the following types of changes
-                                need the approval of a Photo Coordinator:</p>
-                            <ul class="list-disc pl-5">
-                                <li>Moving a Person between Classes or Groups</li>
-                                <li>Removal of a photo due to a Person leaving the School</li>
-                                <li>Removal of a photo for reasons such as infringement or child protection</li>
-                                <li>Change of photo</li>
-                                <li>People absent on photo day</li>
-                            </ul>
-                            <div class="row">
-                                <div class="col-lg-12 mb-3">
-                                    <span id="approval-acknowledge" class="p-2"></span>&nbsp;
-                                </div>
-                            </div>
-
                             <div id="changes-table-wrapper" class="{{ count($subjectChanges) === 0 ? 'd-none' : '' }}">
-                                <table class="table table-bordered table-striped table-sm">
+                                <table class="proofing-table">
                                     <thead>
                                         <tr>
                                             <th scope="col">
@@ -260,8 +266,23 @@
 
 @section('js')
 
+    <script src="{{ URL::asset('proofing-assets/plugins/select2/js/select2.min.js') }}"></script>
     <script>
-        $(document).ready(function () {        
+        // Capture the jQuery instance select2 was just loaded onto (the deferred Vite bundle may replace window.$).
+        (function (jq) {
+            jq(function () {
+                var $folderIssue = jq('#folder_issue');
+                if ($folderIssue.length) {
+                    $folderIssue.select2({
+                        width: '100%',
+                        dropdownParent: jq('#ModifyApproval_Modal')
+                    });
+                }
+            });
+        })(window.jQuery);
+    </script>
+    <script>
+        $(document).ready(function () {
             var linkHide = $(".people-photos-hide");
             var linkShow = $(".people-photos-show");
             var picWrapper = $(".person-pic-wrapper");
@@ -280,7 +301,7 @@
 
             $('#ModifyApproval_Modal').on('hidden.bs.modal', function () {
                 $(this).find('#picture_issue').val('');
-                $(this).find('#folder_issue').prop('selectedIndex', 0);
+                $(this).find('#folder_issue').prop('selectedIndex', 0).trigger('change');
             });
 
             var currentSignedUrl = ''; // Global variable within $(document).ready scope

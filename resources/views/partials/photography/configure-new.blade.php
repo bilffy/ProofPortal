@@ -7,6 +7,8 @@
     {{-- <link href="{{ URL::asset('proofing-assets/vendors/bootstrap-multiselect-0.9.15/dist/css/bootstrap-multiselect.css')}}" rel="stylesheet" /> --}}
     {{-- Select2 --}}
     <link href="{{ URL::asset('proofing-assets/plugins/select2/css/select2.min.css')}}" rel="stylesheet" />
+    {{-- Shared warning banner styles --}}
+    <link href="{{ asset('proofing-assets/css/proofing-warning-banner.css') }}?v={{ filemtime(public_path('proofing-assets/css/proofing-warning-banner.css')) }}" rel="stylesheet" />
 
     <style>
         .custom-file-label:hover {
@@ -21,87 +23,6 @@
         }
         .job-dependent-section {
             display: none;
-        }
-        #jobs-needing-archive-banner {
-            background: #fff5f0;
-            border: 1px solid #fbd0b8;
-            border-left: 6px solid #f97316;
-            border-radius: 10px;
-            overflow: hidden;
-        }
-        .jobs-archive-banner-inner {
-            display: flex;
-            align-items: center;
-            gap: 1.25rem;
-            width: 100%;
-        }
-        .jobs-archive-left {
-            display: flex;
-            align-items: flex-start;
-            gap: 1rem;
-            flex: 1 1 auto;
-            min-width: 0;
-        }
-        .jobs-archive-bell-wrap {
-            position: relative;
-            width: 48px;
-            height: 48px;
-            flex-shrink: 0;
-        }
-        .jobs-archive-bell-circle {
-            width: 48px;
-            height: 48px;
-            border-radius: 9999px;
-            border: 1.5px solid #fdba74;
-            background: #ffedd5;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #f97316;
-        }
-        .jobs-archive-bell-badge {
-            position: absolute;
-            top: -4px;
-            right: -4px;
-            min-width: 18px;
-            height: 18px;
-            padding: 0 4px;
-            border-radius: 9999px;
-            background: #ef4444;
-            color: #fff;
-            font-size: 10px;
-            font-weight: 700;
-            line-height: 18px;
-            text-align: center;
-            border: 2px solid #fff5f0;
-        }
-        .jobs-archive-heading {
-            color: #ea580c;
-            font-size: 1rem;
-            font-weight: 700;
-            line-height: 1.2;
-        }
-        .jobs-archive-count-pill {
-            display: inline-flex;
-            align-items: center;
-            padding: 0.1rem 0.5rem;
-            border-radius: 9999px;
-            background: #ffedd5;
-            color: #c2410c;
-            font-size: 0.72rem;
-            font-weight: 600;
-        }
-        .jobs-archive-title {
-            color: #111827;
-            font-size: 0.92rem;
-            font-weight: 700;
-            margin-bottom: 0.2rem;
-        }
-        .jobs-archive-description {
-            color: #4b5563;
-            font-size: 0.82rem;
-            line-height: 1.4;
-            margin-bottom: 0;
         }
         .jobs-archive-illustration {
             flex: 0 0 auto;

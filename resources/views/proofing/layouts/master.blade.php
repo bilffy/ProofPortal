@@ -28,6 +28,11 @@
         {{-- <link href="{{ asset('proofing-assets/css/montserrat_font_css.css') }}?v={{ filemtime(public_path('proofing-assets/css/montserrat_font_css.css')) }}" rel="stylesheet"> --}}
         <link href="{{ asset('proofing-assets/vendors/css/simple-line-icons.min.css') }}" rel="stylesheet">
         <link href="{{ asset('proofing-assets/css/style.css') }}?v={{ filemtime(public_path('proofing-assets/css/style.css')) }}" rel="stylesheet">
+        <link href="{{ asset('proofing-assets/css/proofing-table.css') }}?v={{ filemtime(public_path('proofing-assets/css/proofing-table.css')) }}" rel="stylesheet">
+        <link href="{{ asset('proofing-assets/css/proofing-buttons.css') }}?v={{ filemtime(public_path('proofing-assets/css/proofing-buttons.css')) }}" rel="stylesheet">
+        <link href="{{ asset('proofing-assets/css/proofing-box.css') }}?v={{ filemtime(public_path('proofing-assets/css/proofing-box.css')) }}" rel="stylesheet">
+        <link href="{{ asset('proofing-assets/css/proofing-pager.css') }}?v={{ filemtime(public_path('proofing-assets/css/proofing-pager.css')) }}" rel="stylesheet">
+        <link href="{{ asset('proofing-assets/css/proofing-warning-banner.css') }}?v={{ filemtime(public_path('proofing-assets/css/proofing-warning-banner.css')) }}" rel="stylesheet">
         <link href="{{ asset('proofing-assets/custom/custom.css') }}?v={{ filemtime(public_path('proofing-assets/custom/custom.css')) }}" rel="stylesheet">
         <link href="{{ asset('proofing-assets/custom/table-columns.css') }}?v={{ filemtime(public_path('proofing-assets/custom/table-columns.css')) }}" rel="stylesheet"> 
 

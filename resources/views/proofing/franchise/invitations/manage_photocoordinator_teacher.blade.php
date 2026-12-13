@@ -2,6 +2,11 @@
 @section('title', 'Manage Photo Coordinators & Teachers')
 
 @section('css')
+<style>
+    /* Keep every cell at the top-left so rows don't shift when the folder lists are shown/hidden. */
+    .proofing-table tbody td { vertical-align: top; }
+
+</style>
 @stop
 
 @section('content')
@@ -32,13 +37,13 @@
         <div class="row">
             <div class="col-lg-12">
                 <div class="users index">
-                    <div class="card">
+                    <div class="card proofing-box">
                         <div class="card-header">
-                            <i class="fa fa-align-justify"></i> {{ __('Photo-Coordinators') }}
+                            {{ __('Photo-Coordinators') }}
                         </div>
                         <div class="card-body">
                             @if ($photocoordinators && count($photocoordinators))
-                                <table class="table table-bordered table-striped table-sm">
+                                <table class="proofing-table">
                                     <thead>
                                         <tr>
                                             <th class="idx-first-name" scope="col" width="15%">{{ __('First Name') }}</th>
@@ -122,13 +127,13 @@
         <div class="row">
             <div class="col-lg-12">
                 <div class="users index">
-                    <div class="card">
+                    <div class="card proofing-box">
                         <div class="card-header">
-                            <i class="fa fa-align-justify"></i> {{ __('Teachers') }}
+                            {{ __('Teachers') }}
                         </div>
                         <div class="card-body">
                             @if ($teachers && count($teachers))
-                                <table class="table table-bordered table-striped table-sm">
+                                <table class="proofing-table">
                                     <thead>
                                         <tr>
                                             <th class="idx-first-name" scope="col" width="15%">{{ __('First Name') }}</th>
@@ -203,13 +208,13 @@
         <div class="row">
             <div class="col-lg-12">
                 <div class="users index">
-                    <div class="card">
+                    <div class="card proofing-box">
                         <div class="card-header">
-                            <i class="fa fa-align-justify"></i> {{ __('Other Users with access to this Job and its Folders. Only Administrators can modify these Users.') }}
+                            {{ __('Other Users with access to this Job and its Folders. Only Administrators can modify these Users.') }}
                         </div>
                         <div class="card-body">
                             @if ($otherList && count($otherList))
-                                <table class="table table-bordered table-striped table-sm">
+                                <table class="proofing-table">
                                     <thead>
                                         <tr>
                                             <th class="idx-first-name" scope="col" width="15%">{{ __('First Name') }}</th>
